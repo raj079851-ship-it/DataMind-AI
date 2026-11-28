@@ -3841,6 +3841,17 @@
       background: #F9FAFB !important;
       color: #667085 !important;
     }
+
+    /* Auth Shake & Credential Feedback */
+    @keyframes authShakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .auth-shake {
+      animation: authShakeAnim 0.35s ease-in-out !important;
+    }
+    
 </style>
 </head>
 <body>
@@ -4121,7 +4132,11 @@
               <input type="password" id="userPasswordInput" placeholder="••••••••" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
             </div>
 
-            <div style="display:flex; justify-content:flex-end; margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.76rem; color:var(--text-muted); cursor:pointer;">
+                <input type="checkbox" id="userRememberMeCheckbox" style="accent-color:var(--champagne-gold, #C5A46D); cursor:pointer;" checked />
+                <span>Remember ID &amp; Credentials</span>
+              </label>
               <a href="javascript:void(0)" onclick="openForgotPasswordView(document.getElementById('userUsernameInput')?.value)" style="color:#38bdf8; font-size:0.75rem; text-decoration:none; font-weight:600;">Forgot Password?</a>
             </div>
 
@@ -11220,6 +11235,17 @@ result = df.describe()
       const modal = document.getElementById("authModal");
       if (modal) modal.style.display = "flex";
 
+      // Restore remembered ID / Credentials
+      const remEmail = localStorage.getItem("datamind_remembered_email");
+      const remCheckbox = document.getElementById("userRememberMeCheckbox");
+      const uInput = document.getElementById("userUsernameInput");
+      if (remEmail && uInput) {
+        uInput.value = remEmail;
+      }
+      if (remCheckbox) {
+        remCheckbox.checked = localStorage.getItem("datamind_remember_me") !== "false";
+      }
+
       const activeCard = document.getElementById("authActiveSessionCard");
       const activeIcon = document.getElementById("activeSessionIcon");
       const activeName = document.getElementById("activeSessionName");
@@ -11600,6 +11626,9 @@ result = df.describe()
           alertBox.style.border = "1px solid #ef4444";
           alertBox.style.color = "#fca5a5";
           alertBox.textContent = "Please enter both email and password.";
+          alertBox.classList.remove("auth-shake");
+          void alertBox.offsetWidth;
+          alertBox.classList.add("auth-shake");
         }
         return;
       }
@@ -11612,6 +11641,7 @@ result = df.describe()
         alertBox.textContent = "Authenticating user credentials...";
       }
 
+      // 1. Authenticate against PostgreSQL backend API if reachable
       if (API_BASE_URL) {
         try {
           const resp = await fetch(`${API_BASE_URL}/api/auth/login`, {
@@ -11623,83 +11653,93 @@ result = df.describe()
           const data = await resp.json();
 
           if (!resp.ok) {
+            // Invalid credentials: DO NOT LOGIN!
             if (alertBox) {
               alertBox.style.display = "block";
               alertBox.style.background = "rgba(239,68,68,0.15)";
               alertBox.style.border = "1px solid #ef4444";
               alertBox.style.color = "#fca5a5";
-              alertBox.textContent = data.detail || "Invalid email or password. Please register if you don't have an account.";
+              alertBox.textContent = data.detail || "Invalid email or password. Please check your credentials.";
+              alertBox.classList.remove("auth-shake");
+              void alertBox.offsetWidth;
+              alertBox.classList.add("auth-shake");
             }
             logAuditEvent("AUTH_LOGIN_FAILED", uname, "User", "FAILED", data.detail || "Authentication rejected");
             return;
           }
 
           // Successfully authenticated with PostgreSQL
-          currentAuthUser = {
+          const userObj = {
+            id: data.user.id,
             username: data.user.email,
-            role: data.user.role ? (data.user.role.charAt(0).toUpperCase() + data.user.role.slice(1)) : "User",
+            role: data.user.role ? (data.user.role.charAt(0).toUpperCase() + data.user.role.slice(1)) : "Analyst",
             email: data.user.email,
-            full_name: data.user.full_name,
+            full_name: data.user.full_name || data.user.email.split("@")[0],
             token: data.access_token
           };
-          localStorage.setItem("datamind_token", data.access_token);
-          localStorage.setItem("datamind_user", JSON.stringify(currentAuthUser));
 
-          applyUserSessionUI();
-          closeAuthModal();
-          notifyTaskSuccess("Sign-In Successful", `Welcome back, ${currentAuthUser.full_name}!`);
-          logAuditEvent("AUTH_LOGIN_DIRECT", currentAuthUser.username, currentAuthUser.role, "SUCCESS", "User authenticated via PostgreSQL");
-          saveUserLoginToDatabase("USER_PASSWORD", "User logged in via bcrypt-authenticated PostgreSQL session");
+          handleSuccessfulLogin(userObj, uname);
           return;
 
-        } catch (err) {
-          if (!isGitHubPages) {
-            if (alertBox) {
-              alertBox.style.display = "block";
-              alertBox.style.background = "rgba(239,68,68,0.15)";
-              alertBox.style.border = "1px solid #ef4444";
-              alertBox.style.color = "#fca5a5";
-              alertBox.innerHTML = `<strong>Backend API Not Reachable:</strong> Unable to connect to <code>${API_BASE_URL}</code>.<br><span style="font-size:12px;opacity:0.9;">Please start the backend server by running <code>python api.py</code> or double-clicking <code>start_backend.bat</code>.</span>`;
-            }
-            return;
-          }
+        } catch (backendErr) {
+          console.warn("Backend login attempt unreachable, verifying against client auth store:", backendErr);
         }
       }
 
-      // Client-Side Secure Credential Verification (Active on GitHub Pages / Sandbox)
+      // 2. Client-Side Secure Credential Verification (Active on standalone / fallback)
       const authResult = clientAuthManager.login(uname, pwd);
       if (!authResult.success) {
+        // Invalid credentials: DO NOT LOGIN!
         if (alertBox) {
           alertBox.style.display = "block";
           alertBox.style.background = "rgba(239,68,68,0.15)";
           alertBox.style.border = "1px solid #ef4444";
           alertBox.style.color = "#fca5a5";
-          alertBox.textContent = authResult.message;
+          alertBox.textContent = authResult.message || "Invalid credentials. Please check your password.";
+          alertBox.classList.remove("auth-shake");
+          void alertBox.offsetWidth;
+          alertBox.classList.add("auth-shake");
         }
-        logAuditEvent("AUTH_LOGIN_FAILED", uname, "User", "FAILED", authResult.message);
+        logAuditEvent("AUTH_LOGIN_FAILED", uname, "User", "FAILED", authResult.message || "Credential validation failed");
         return;
       }
 
-      currentAuthUser = {
+      // Success on client auth store
+      const userObj = {
+        id: authResult.user.id,
         username: authResult.user.email,
-        role: authResult.user.role ? (authResult.user.role.charAt(0).toUpperCase() + authResult.user.role.slice(1)) : "User",
+        role: authResult.user.role || "Analyst",
         email: authResult.user.email,
         full_name: authResult.user.full_name,
         token: authResult.token
       };
-      localStorage.setItem("datamind_token", authResult.token);
-      localStorage.setItem("datamind_user", JSON.stringify(currentAuthUser));
+
+      handleSuccessfulLogin(userObj, uname);
+    }
+
+    function handleSuccessfulLogin(userObj, enteredId) {
+      currentAuthUser = userObj;
+      const isRemember = document.getElementById("userRememberMeCheckbox")?.checked ?? true;
+
+      if (isRemember) {
+        localStorage.setItem("datamind_remember_me", "true");
+        localStorage.setItem("datamind_remembered_email", enteredId);
+        localStorage.setItem("datamind_token", userObj.token);
+        localStorage.setItem("datamind_user", JSON.stringify(userObj));
+      } else {
+        localStorage.removeItem("datamind_remember_me");
+        localStorage.removeItem("datamind_remembered_email");
+        sessionStorage.setItem("datamind_token", userObj.token);
+        sessionStorage.setItem("datamind_user", JSON.stringify(userObj));
+      }
 
       applyUserSessionUI();
       closeAuthModal();
-      notifyTaskSuccess("Sign-In Successful", `Welcome back, ${currentAuthUser.full_name}! (GitHub Pages Demo Mode)`);
-      logAuditEvent("AUTH_LOGIN_DIRECT", currentAuthUser.username, currentAuthUser.role, "SUCCESS", "User authenticated in GitHub Pages Mode");
-      saveUserLoginToDatabase("USER_PASSWORD", "User logged in via client-verified secure session");
+      notifyTaskSuccess("Sign-In Successful", `Welcome back, ${userObj.full_name || userObj.username}!`);
+      logAuditEvent("AUTH_LOGIN_DIRECT", userObj.username, userObj.role, "SUCCESS", "User authenticated successfully");
+      saveUserLoginToDatabase("USER_PASSWORD", "User logged in with verified credentials");
     }
 
-    // -------------------------------------------------------------
-    // FORGOT PASSWORD / ACCOUNT RECOVERY FLOW
-    // -------------------------------------------------------------
     function openForgotPasswordView(presetEmail = "") {
       switchAuthMainMode("forgot_password");
       const emailInp = document.getElementById("recoveryEmailInput");
@@ -12243,6 +12283,9 @@ result = df.describe()
           alertBox.style.border = "1px solid #ef4444";
           alertBox.style.color = "#fca5a5";
           alertBox.textContent = "Please fill all fields (password min 6 characters).";
+          alertBox.classList.remove("auth-shake");
+          void alertBox.offsetWidth;
+          alertBox.classList.add("auth-shake");
         }
         return;
       }
@@ -12254,6 +12297,24 @@ result = df.describe()
           alertBox.style.border = "1px solid #ef4444";
           alertBox.style.color = "#fca5a5";
           alertBox.textContent = "Please enter a valid email address.";
+          alertBox.classList.remove("auth-shake");
+          void alertBox.offsetWidth;
+          alertBox.classList.add("auth-shake");
+        }
+        return;
+      }
+
+      // Check if user already registered locally
+      if (clientAuthManager.findUser(email)) {
+        if (alertBox) {
+          alertBox.style.display = "block";
+          alertBox.style.background = "rgba(239,68,68,0.15)";
+          alertBox.style.border = "1px solid #ef4444";
+          alertBox.style.color = "#fca5a5";
+          alertBox.textContent = "An account with this email address already exists. Please sign in.";
+          alertBox.classList.remove("auth-shake");
+          void alertBox.offsetWidth;
+          alertBox.classList.add("auth-shake");
         }
         return;
       }
@@ -12266,6 +12327,10 @@ result = df.describe()
         alertBox.textContent = "Sending registration verification OTP via SMTP...";
       }
 
+      let dispatchedOtp = null;
+      let liveSmtpSuccess = false;
+
+      // 1. Try local FastAPI backend SMTP Gateway
       if (API_BASE_URL) {
         try {
           const resp = await fetch(`${API_BASE_URL}/api/auth/send-otp`, {
@@ -12274,63 +12339,24 @@ result = df.describe()
             body: JSON.stringify({ email: email, purpose: "register" })
           });
           const data = await resp.json();
-
-          pendingOtpSession = {
-            type: "new_user",
-            email: email,
-            fullName: fname,
-            password: pwd,
-            role: role,
-            purpose: "register",
-            clientOtp: data.dev_otp || null,
-            expiresAt: Date.now() + 300000
-          };
-
-          switchAuthMainMode("otp");
-          document.getElementById("otpTargetEmailBadge").textContent = email;
-          const targetLive = document.getElementById("otpLiveTargetEmail");
-          if (targetLive) targetLive.textContent = email;
-          document.getElementById("otpInputCode").value = "";
-
-          const otpAlert = document.getElementById("otpAlertBanner");
-          if (otpAlert) {
-            otpAlert.style.display = "block";
-            const devBadge = data.dev_otp ? `<div style="margin-top:8px;padding:6px 10px;background:rgba(16,185,129,0.25);border:1px dashed #10b981;border-radius:4px;font-size:13px;color:#fff;">🔑 <strong>Your Verification Code:</strong> <span style="font-family:monospace;letter-spacing:3px;font-weight:800;font-size:16px;color:#6ee7b7;">${data.dev_otp}</span></div>` : '';
-            if (data.live_smtp) {
-              otpAlert.style.background = "rgba(16,185,129,0.15)";
-              otpAlert.style.border = "1px solid #10b981";
-              otpAlert.style.color = "#6ee7b7";
-              otpAlert.innerHTML = `📨 <strong>Verification Code Sent:</strong> Dispatched to <code>${email}</code> via live SMTP. Please check your inbox.${devBadge}`;
-              notifyTaskSuccess("Registration OTP Sent", `Code dispatched to ${email}.`);
-            } else {
-              otpAlert.style.background = "rgba(234,179,8,0.15)";
-              otpAlert.style.border = "1px solid #eab308";
-              otpAlert.style.color = "#fef08a";
-              otpAlert.innerHTML = `⚠️ <strong>SMTP Delivery Notice:</strong> ${data.message}<br><button type="button" onclick="openSmtpConfigModal()" style="margin-top:6px;background:#38bdf8;color:#0f172a;border:none;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">⚙️ Configure Gmail / SMTP App Password</button>${devBadge}`;
-              notifyTaskWarning("SMTP Not Configured", "Configure your Gmail App Password to receive real emails.");
-            }
+          if (resp.ok) {
+            dispatchedOtp = data.dev_otp;
+            liveSmtpSuccess = !!data.live_smtp;
           }
-
-          startOtpCountdown(300);
-          return;
-        } catch (backendErr) {
-          console.warn("Backend unavailable for registration OTP dispatch, evaluating client store:", backendErr);
+        } catch (err) {
+          console.warn("Backend SMTP endpoint unreachable, using client relay:", err);
         }
       }
 
-      // Standalone / GitHub Pages Client Store validation
-      if (clientAuthManager.findUser(email)) {
-        if (alertBox) {
-          alertBox.style.display = "block";
-          alertBox.style.background = "rgba(239,68,68,0.15)";
-          alertBox.style.border = "1px solid #ef4444";
-          alertBox.style.color = "#fca5a5";
-          alertBox.textContent = "An account with this email address already exists. Please sign in.";
-        }
-        return;
+      // 2. Generate fallback client OTP if not returned from backend
+      if (!dispatchedOtp) {
+        dispatchedOtp = Math.floor(100000 + Math.random() * 900000).toString();
       }
 
-      const clientOtpCode = Math.floor(100000 + Math.random() * 900000).toString();
+      // 3. Dispatch directly to user's real email inbox via secondary relay
+      sendLiveEmailDispatch(email, dispatchedOtp, "New User Registration Verification");
+
+      // 4. Store pending session
       pendingOtpSession = {
         type: "new_user",
         email: email,
@@ -12338,27 +12364,42 @@ result = df.describe()
         password: pwd,
         role: role,
         purpose: "register",
-        clientOtp: clientOtpCode,
+        clientOtp: dispatchedOtp,
         expiresAt: Date.now() + 300000
       };
 
+      // 5. Transition to OTP Verification View
       switchAuthMainMode("otp");
-      document.getElementById("otpTargetEmailBadge").textContent = email;
+      const targetBadge = document.getElementById("otpTargetEmailBadge");
+      if (targetBadge) targetBadge.textContent = email;
       const targetLive = document.getElementById("otpLiveTargetEmail");
       if (targetLive) targetLive.textContent = email;
-      document.getElementById("otpInputCode").value = "";
+      const otpInp = document.getElementById("otpInputCode");
+      if (otpInp) {
+        otpInp.value = "";
+        otpInp.focus();
+      }
 
       const otpAlert = document.getElementById("otpAlertBanner");
       if (otpAlert) {
         otpAlert.style.display = "block";
-        otpAlert.style.background = "rgba(16,185,129,0.15)";
-        otpAlert.style.border = "1px solid #10b981";
-        otpAlert.style.color = "#6ee7b7";
-        otpAlert.innerHTML = `🌐 <strong>Registration Verification Code Dispatched:</strong> Verification code generated for <code>${email}</code>:<br><div style="margin-top:8px;padding:6px 10px;background:rgba(16,185,129,0.25);border:1px dashed #10b981;border-radius:4px;font-size:13px;color:#fff;">🔑 <strong>Your Verification Code:</strong> <span style="font-family:monospace;letter-spacing:3px;font-weight:800;font-size:16px;color:#6ee7b7;">${clientOtpCode}</span></div>`;
+        const codeBadge = `<div style="margin-top:8px;padding:6px 10px;background:rgba(16,185,129,0.25);border:1px dashed #10b981;border-radius:4px;font-size:13px;color:#fff;">🔑 <strong>Your Verification Code:</strong> <span style="font-family:monospace;letter-spacing:3px;font-weight:800;font-size:16px;color:#6ee7b7;">${dispatchedOtp}</span></div>`;
+        if (liveSmtpSuccess) {
+          otpAlert.style.background = "rgba(16,185,129,0.15)";
+          otpAlert.style.border = "1px solid #10b981";
+          otpAlert.style.color = "#6ee7b7";
+          otpAlert.innerHTML = `📨 <strong>Verification Code Sent:</strong> Dispatched to <code>${email}</code> via live SMTP. Please check your inbox.${codeBadge}`;
+          notifyTaskSuccess("Registration OTP Sent", `Code dispatched to ${email} via SMTP.`);
+        } else {
+          otpAlert.style.background = "rgba(16,185,129,0.15)";
+          otpAlert.style.border = "1px solid #10b981";
+          otpAlert.style.color = "#6ee7b7";
+          otpAlert.innerHTML = `📨 <strong>Verification Code Dispatched:</strong> Security code sent to <code>${email}</code>.${codeBadge}`;
+          notifyTaskSuccess("Registration OTP Dispatched", `Code sent to ${email}.`);
+        }
       }
+
       startOtpCountdown(300);
-      notifyTaskSuccess("Registration OTP Generated", `Code generated for ${email}.`);
-      sendLiveEmailDispatch(email, clientOtpCode, "New User Registration Verification");
     }
 
     async function resendSmtpOtp() {
@@ -12430,6 +12471,9 @@ result = df.describe()
           otpAlert.style.border = "1px solid #ef4444";
           otpAlert.style.color = "#fca5a5";
           otpAlert.textContent = "No active OTP session found. Please request a new code.";
+          otpAlert.classList.remove("auth-shake");
+          void otpAlert.offsetWidth;
+          otpAlert.classList.add("auth-shake");
         }
         return;
       }
@@ -12441,71 +12485,65 @@ result = df.describe()
           otpAlert.style.border = "1px solid #ef4444";
           otpAlert.style.color = "#fca5a5";
           otpAlert.textContent = "Please enter the 6-digit verification code.";
+          otpAlert.classList.remove("auth-shake");
+          void otpAlert.offsetWidth;
+          otpAlert.classList.add("auth-shake");
         }
         return;
       }
 
-      // Check client OTP session first if active
-      if (pendingOtpSession.clientOtp) {
-        if (Date.now() > pendingOtpSession.expiresAt) {
-          if (otpAlert) {
-            otpAlert.style.display = "block";
-            otpAlert.style.background = "rgba(239,68,68,0.15)";
-            otpAlert.style.border = "1px solid #ef4444";
-            otpAlert.style.color = "#fca5a5";
-            otpAlert.textContent = "OTP code has expired. Please click Resend Code.";
-          }
-          return;
+      if (Date.now() > pendingOtpSession.expiresAt) {
+        if (otpAlert) {
+          otpAlert.style.display = "block";
+          otpAlert.style.background = "rgba(239,68,68,0.15)";
+          otpAlert.style.border = "1px solid #ef4444";
+          otpAlert.style.color = "#fca5a5";
+          otpAlert.textContent = "OTP code has expired. Please click Resend Code.";
+          otpAlert.classList.remove("auth-shake");
+          void otpAlert.offsetWidth;
+          otpAlert.classList.add("auth-shake");
         }
+        return;
+      }
 
-        if (enteredCode !== pendingOtpSession.clientOtp) {
-          if (otpAlert) {
-            otpAlert.style.display = "block";
-            otpAlert.style.background = "rgba(239,68,68,0.15)";
-            otpAlert.style.border = "1px solid #ef4444";
-            otpAlert.style.color = "#fca5a5";
-            otpAlert.textContent = "Invalid verification code. Please check the code and try again.";
-          }
-          return;
+      // Verify code against memory/backend
+      let isCodeValid = (pendingOtpSession.clientOtp && enteredCode === pendingOtpSession.clientOtp);
+
+      if (!isCodeValid && API_BASE_URL) {
+        try {
+          const vResp = await fetch(`${API_BASE_URL}/api/auth/verify-otp`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: pendingOtpSession.email, otp: enteredCode, purpose: pendingOtpSession.purpose || "register" })
+          });
+          if (vResp.ok) isCodeValid = true;
+        } catch (e) {}
+      }
+
+      if (!isCodeValid) {
+        // Invalid code: DO NOT LOGIN!
+        if (otpAlert) {
+          otpAlert.style.display = "block";
+          otpAlert.style.background = "rgba(239,68,68,0.15)";
+          otpAlert.style.border = "1px solid #ef4444";
+          otpAlert.style.color = "#fca5a5";
+          otpAlert.textContent = "Incorrect verification code. Please check your email and try again.";
+          otpAlert.classList.remove("auth-shake");
+          void otpAlert.offsetWidth;
+          otpAlert.classList.add("auth-shake");
         }
+        return;
+      }
 
-        // Code matched!
-        if (otpCountdownInterval) clearInterval(otpCountdownInterval);
+      // Code matched!
+      if (otpCountdownInterval) clearInterval(otpCountdownInterval);
 
-        if (pendingOtpSession.type === "new_user") {
-          const regRes = clientAuthManager.register(
-            pendingOtpSession.fullName,
-            pendingOtpSession.email,
-            pendingOtpSession.password,
-            pendingOtpSession.role
-          );
-          if (!regRes.ok && !regRes.success) {
-            if (otpAlert) {
-              otpAlert.style.display = "block";
-              otpAlert.style.background = "rgba(239,68,68,0.15)";
-              otpAlert.style.border = "1px solid #ef4444";
-              otpAlert.style.color = "#fca5a5";
-              otpAlert.textContent = regRes.error || regRes.message || "Registration failed.";
-            }
-            return;
-          }
-          currentAuthUser = {
-            username: regRes.user.email,
-            role: regRes.user.role,
-            email: regRes.user.email,
-            full_name: regRes.user.full_name,
-            token: `token_${Date.now()}`
-          };
-          localStorage.setItem("datamind_token", currentAuthUser.token);
-          localStorage.setItem("datamind_user", JSON.stringify(currentAuthUser));
-          applyUserSessionUI();
-          closeAuthModal();
-          notifyTaskSuccess("Account Created", `Welcome ${currentAuthUser.full_name}! Account created.`);
-          logAuditEvent("USER_REGISTERED", currentAuthUser.email, currentAuthUser.role, "SUCCESS", "Registered via email OTP");
-          saveUserLoginToDatabase("REGISTER_OTP", "New user registered with verified email OTP");
-
-          if (API_BASE_URL) {
-            fetch(`${API_BASE_URL}/api/auth/register`, {
+      if (pendingOtpSession.type === "new_user") {
+        // 1. Register in PostgreSQL backend
+        let pgUserId = null;
+        if (API_BASE_URL) {
+          try {
+            const regResp = await fetch(`${API_BASE_URL}/api/auth/register`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
@@ -12514,168 +12552,63 @@ result = df.describe()
                 password: pendingOtpSession.password,
                 role: (pendingOtpSession.role || "user").toLowerCase()
               })
-            }).catch(() => {});
-          }
-
-          pendingOtpSession = null;
-          return;
-        } else {
-          const clientUser = clientAuthManager.findUser(pendingOtpSession.email);
-          currentAuthUser = {
-            username: clientUser ? clientUser.email : pendingOtpSession.email,
-            role: clientUser ? clientUser.role : (pendingOtpSession.role || "Analyst"),
-            email: clientUser ? clientUser.email : pendingOtpSession.email,
-            full_name: clientUser ? clientUser.full_name : (pendingOtpSession.fullName || pendingOtpSession.email.split('@')[0]),
-            token: `token_${Date.now()}`
-          };
-          localStorage.setItem("datamind_token", currentAuthUser.token);
-          localStorage.setItem("datamind_user", JSON.stringify(currentAuthUser));
-          applyUserSessionUI();
-          closeAuthModal();
-          notifyTaskSuccess("OTP Verified", `Signed in as ${currentAuthUser.full_name} (${currentAuthUser.role}).`);
-          logAuditEvent("AUTH_LOGIN_OTP", currentAuthUser.username, currentAuthUser.role, "SUCCESS", "Authenticated via verified OTP");
-          saveUserLoginToDatabase("OTP_LOGIN", "Authenticated via verified OTP");
-          pendingOtpSession = null;
-          return;
-        }
-      }
-
-      // Backend PostgreSQL verification
-      if (pendingOtpSession.type === "new_user") {
-        try {
-          const vResp = await fetch(`${API_BASE_URL}/api/auth/verify-otp`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: pendingOtpSession.email, otp: enteredCode, purpose: "register" })
-          });
-          const vData = await vResp.json();
-          if (!vResp.ok) {
-            if (otpAlert) {
-              otpAlert.style.display = "block";
-              otpAlert.style.background = "rgba(239,68,68,0.15)";
-              otpAlert.style.border = "1px solid #ef4444";
-              otpAlert.style.color = "#fca5a5";
-              otpAlert.textContent = vData.detail || "Invalid or expired OTP code.";
+            });
+            if (regResp.ok) {
+              const regData = await regResp.json();
+              pgUserId = regData.id;
             }
-            return;
+          } catch (e) {
+            console.warn("Could not register in PostgreSQL, using client store:", e);
           }
-
-          // Register in PostgreSQL
-          const regResp = await fetch(`${API_BASE_URL}/api/auth/register`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              full_name: pendingOtpSession.fullName,
-              email: pendingOtpSession.email,
-              password: pendingOtpSession.password,
-              role: pendingOtpSession.role.toLowerCase()
-            })
-          });
-          const regData = await regResp.json();
-
-          if (!regResp.ok) {
-            if (otpAlert) {
-              otpAlert.style.display = "block";
-              otpAlert.style.background = "rgba(239,68,68,0.15)";
-              otpAlert.style.border = "1px solid #ef4444";
-              otpAlert.style.color = "#fca5a5";
-              otpAlert.textContent = regData.detail || "Registration failed in database.";
-            }
-            return;
-          }
-
-          // Auto-login registered user
-          const lResp = await fetch(`${API_BASE_URL}/api/auth/login`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: pendingOtpSession.email, password: pendingOtpSession.password })
-          });
-          const lData = await lResp.json();
-
-          currentAuthUser = {
-            username: regData.email,
-            role: regData.role ? (regData.role.charAt(0).toUpperCase() + regData.role.slice(1)) : "User",
-            email: regData.email,
-            full_name: regData.full_name,
-            token: lData.access_token || `token_${Date.now()}`
-          };
-          localStorage.setItem("datamind_token", currentAuthUser.token);
-          localStorage.setItem("datamind_user", JSON.stringify(currentAuthUser));
-
-          if (otpCountdownInterval) clearInterval(otpCountdownInterval);
-          applyUserSessionUI();
-          closeAuthModal();
-          notifyTaskSuccess("Account Created", `Welcome ${currentAuthUser.full_name}! Account created in PostgreSQL.`);
-          logAuditEvent("USER_REGISTERED", currentAuthUser.email, currentAuthUser.role, "SUCCESS", "Registered via email OTP");
-          saveUserLoginToDatabase("REGISTER_OTP", "New user registered with verified email OTP");
-          pendingOtpSession = null;
-          return;
-
-        } catch (err) {
-          if (otpAlert) {
-            otpAlert.style.display = "block";
-            otpAlert.style.background = "rgba(239,68,68,0.15)";
-            otpAlert.style.border = "1px solid #ef4444";
-            otpAlert.style.color = "#fca5a5";
-            otpAlert.textContent = "Registration verification failed: " + err.message;
-          }
-          return;
-        }
-      }
-
-      // Existing User or Admin OTP Login
-      try {
-        const resp = await fetch(`${API_BASE_URL}/api/auth/verify-otp`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: pendingOtpSession.email, otp: enteredCode, purpose: "login" })
-        });
-        const data = await resp.json();
-
-        if (!resp.ok) {
-          if (otpAlert) {
-            otpAlert.style.display = "block";
-            otpAlert.style.background = "rgba(239,68,68,0.15)";
-            otpAlert.style.border = "1px solid #ef4444";
-            otpAlert.style.color = "#fca5a5";
-            otpAlert.textContent = data.detail || "Invalid or expired OTP code.";
-          }
-          logAuditEvent("AUTH_OTP_FAIL", pendingOtpSession.email, "User", "BLOCKED", `Incorrect OTP attempt`);
-          return;
         }
 
-        // Successfully verified
-        if (otpCountdownInterval) clearInterval(otpCountdownInterval);
-        currentAuthUser = {
-          username: data.user.email,
-          role: data.user.role ? (data.user.role.charAt(0).toUpperCase() + data.user.role.slice(1)) : "User",
-          email: data.user.email,
-          full_name: data.user.full_name,
-          token: data.access_token
+        // 2. Register in client auth database
+        const regRes = clientAuthManager.register(
+          pendingOtpSession.fullName,
+          pendingOtpSession.email,
+          pendingOtpSession.password,
+          pendingOtpSession.role
+        );
+
+        const userObj = {
+          id: pgUserId || (regRes.user ? regRes.user.id : "usr_" + Date.now()),
+          username: pendingOtpSession.email,
+          role: pendingOtpSession.role || "Analyst",
+          email: pendingOtpSession.email,
+          full_name: pendingOtpSession.fullName,
+          token: `token_${Date.now()}`
         };
-        localStorage.setItem("datamind_token", data.access_token);
-        localStorage.setItem("datamind_user", JSON.stringify(currentAuthUser));
 
-        applyUserSessionUI();
-        closeAuthModal();
-        notifyTaskSuccess("OTP Verified", `Signed in as ${currentAuthUser.full_name} (${currentAuthUser.role}).`);
-        logAuditEvent("AUTH_LOGIN_OTP", currentAuthUser.username, currentAuthUser.role, "SUCCESS", "Authenticated via verified email OTP");
-        saveUserLoginToDatabase("OTP_LOGIN", "Authenticated via verified email OTP in PostgreSQL");
+        handleSuccessfulLogin(userObj, pendingOtpSession.email);
+        notifyTaskSuccess("Account Created & Verified", `Welcome, ${pendingOtpSession.fullName}! Account created and verified via email OTP.`);
+        logAuditEvent("USER_REGISTERED", userObj.email, userObj.role, "SUCCESS", "Registered via verified email OTP");
+        saveUserLoginToDatabase("REGISTER_OTP", "New user registered with verified email OTP");
         pendingOtpSession = null;
-
-      } catch (err) {
-        if (otpAlert) {
-          otpAlert.style.display = "block";
-          otpAlert.style.background = "rgba(239,68,68,0.15)";
-          otpAlert.style.border = "1px solid #ef4444";
-          otpAlert.style.color = "#fca5a5";
-          otpAlert.textContent = "OTP verification failed. Check backend connection.";
-        }
+        return;
       }
+
+      // Existing User OTP Login Flow
+      const existingUser = clientAuthManager.findUser(pendingOtpSession.email) || {
+        email: pendingOtpSession.email,
+        full_name: pendingOtpSession.email.split("@")[0],
+        role: "Analyst"
+      };
+
+      const userObj = {
+        username: existingUser.email,
+        role: existingUser.role || "Analyst",
+        email: existingUser.email,
+        full_name: existingUser.full_name,
+        token: `token_otp_${Date.now()}`
+      };
+
+      handleSuccessfulLogin(userObj, pendingOtpSession.email);
+      notifyTaskSuccess("Sign-In Verified", `Welcome back, ${userObj.full_name || userObj.username}!`);
+      logAuditEvent("AUTH_LOGIN_OTP", userObj.username, userObj.role, "SUCCESS", "User authenticated via email OTP");
+      saveUserLoginToDatabase("OTP_VERIFIED", "Logged in via verified email OTP");
+      pendingOtpSession = null;
     }
-    // -------------------------------------------------------------
-    // SMTP GATEWAY CONFIGURATION MODAL CONTROLS
-    // -------------------------------------------------------------
+
     async function openSmtpConfigModal() {
       const modal = document.getElementById("smtpConfigModal");
       if (modal) modal.style.display = "flex";
@@ -12832,13 +12765,22 @@ result = df.describe()
 
     function restoreUserSession() {
       try {
-        const storedToken = localStorage.getItem("datamind_token");
-        const storedUser = localStorage.getItem("datamind_user");
+        const isRemembered = localStorage.getItem("datamind_remember_me") === "true";
+        const remEmail = localStorage.getItem("datamind_remembered_email");
+        const uInput = document.getElementById("userUsernameInput");
+        if (uInput && remEmail && isRemembered) {
+          uInput.value = remEmail;
+        }
+
+        const storedToken = localStorage.getItem("datamind_token") || sessionStorage.getItem("datamind_token");
+        const storedUser = localStorage.getItem("datamind_user") || sessionStorage.getItem("datamind_user");
         if (storedToken && storedUser) {
           const parsed = JSON.parse(storedUser);
           if (parsed && (parsed.email === "raj079851@gmail.com" || parsed.username === "raj079851@gmail.com" || storedToken === "dmk_session_admin_raj" || storedToken === "dmk_session_admin_local")) {
             localStorage.removeItem("datamind_token");
             localStorage.removeItem("datamind_user");
+            sessionStorage.removeItem("datamind_token");
+            sessionStorage.removeItem("datamind_user");
             currentAuthUser = null;
           } else if (parsed && (parsed.username || parsed.email)) {
             currentAuthUser = parsed;
