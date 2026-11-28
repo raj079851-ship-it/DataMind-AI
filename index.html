@@ -4059,16 +4059,13 @@
           </div>
         </div>
 
-        <!-- Three Primary Options: 1 User Login, 2 Create Account / New Login, 3 Admin Portal -->
+        <!-- Two Primary Options: User Sign In & Admin Portal -->
         <div id="authPrimaryTabs" style="display:flex; gap:6px; margin-bottom:18px; background:rgba(15,23,42,0.6); padding:4px; border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
           <button id="authMainTabUser" type="button" class="btn btn-primary" style="flex:1; padding:8px 8px; font-size:0.78rem; font-weight:700; border-radius:8px;" onclick="switchAuthMainMode('user')">
-            👤 1. Sign In
-          </button>
-          <button id="authMainTabRegister" type="button" class="btn btn-outline" style="flex:1; padding:8px 8px; font-size:0.78rem; font-weight:700; border-radius:8px;" onclick="switchAuthMainMode('register')">
-            ✨ 2. New Account
+            👤 Sign In
           </button>
           <button id="authMainTabAdmin" type="button" class="btn btn-outline" style="flex:1; padding:8px 8px; font-size:0.78rem; font-weight:700; border-radius:8px;" onclick="switchAuthMainMode('admin')">
-            👑 3. Admin
+            👑 Admin
           </button>
         </div>
 
@@ -4105,10 +4102,10 @@
           <!-- User Sub-tabs -->
           <div style="display:flex; gap:6px; margin-bottom:16px; border-bottom:1px solid var(--card-border); padding-bottom:8px;">
             <button id="userSubTabExistingBtn" type="button" class="btn btn-primary" style="flex:1; padding:6px 10px; font-size:0.78rem; font-weight:600;" onclick="switchUserSubTab('existing')">
-              🔑 1. Existing User
+              🔑 Existing User
             </button>
             <button id="userSubTabNewBtn" type="button" class="btn btn-outline" style="flex:1; padding:6px 10px; font-size:0.78rem; font-weight:600;" onclick="switchUserSubTab('new')">
-              ✨ 2. New User
+              ✨ New User
             </button>
           </div>
 
@@ -11291,6 +11288,7 @@ result = df.describe()
         if (adminSec) adminSec.style.display = "none";
         if (userSec) userSec.style.display = "block";
         if (btnReg) btnReg.className = "btn btn-primary";
+        if (btnUser) btnUser.className = "btn btn-primary";
         switchUserSubTab("new");
       } else {
         if (adminSec) adminSec.style.display = "none";
