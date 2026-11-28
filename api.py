@@ -238,8 +238,8 @@ def get_current_df() -> pd.DataFrame:
 
 # ---------------- SCHEMAS ----------------
 class AuthLoginRequest(BaseModel):
-    username: str = "admin"
-    password: str = "Admin@123"
+    username: str = "raj079851@gmail.com"
+    password: str = "821091"
 
 class LoginEventRequest(BaseModel):
     username: str

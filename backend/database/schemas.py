@@ -68,6 +68,12 @@ class ForgotPasswordSendOtpRequest(BaseModel):
     email: EmailStr = Field(..., example="raj079851@gmail.com")
 
 
+class ChangePasswordRequest(BaseModel):
+    email: EmailStr = Field(..., example="raj079851@gmail.com")
+    current_password: str = Field(..., min_length=1)
+    new_password: str = Field(..., min_length=6, max_length=128, example="NewPass@2026!")
+
+
 class ForgotPasswordResetRequest(BaseModel):
     email: EmailStr = Field(..., example="raj079851@gmail.com")
     otp: str = Field(..., min_length=4, max_length=10, example="123456")

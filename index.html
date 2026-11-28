@@ -4064,9 +4064,14 @@
                 <div id="activeSessionRole" style="font-size:0.74rem; color:#94a3b8;">Role: Analyst</div>
               </div>
             </div>
-            <button class="btn btn-outline" style="padding:6px 12px; font-size:0.75rem; border-color:rgba(239,68,68,0.4); color:#fca5a5;" onclick="submitLogoutAuth()">
-              🚪 Sign Out
-            </button>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button type="button" class="btn btn-outline" style="padding:6px 10px; font-size:0.74rem; border-color:rgba(56,189,248,0.4); color:#38bdf8;" onclick="openChangePasswordView(currentAuthUser?.email || currentAuthUser?.username)">
+                🔑 Change Password
+              </button>
+              <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.75rem; border-color:rgba(239,68,68,0.4); color:#fca5a5;" onclick="submitLogoutAuth()">
+                🚪 Sign Out
+              </button>
+            </div>
           </div>
         </div>
 
@@ -4084,7 +4089,7 @@
         <div id="authSectionAdmin">
           <div style="margin-bottom:14px;">
             <label style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:600;">Admin Email or Username:</label>
-            <input type="text" id="authUsernameInput" value="" placeholder="Enter admin email or username" autocomplete="username" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+            <input type="text" id="authUsernameInput" value="raj079851@gmail.com" placeholder="Enter admin email or username" autocomplete="username" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
           </div>
 
           <div style="margin-bottom:8px;">
@@ -4092,8 +4097,9 @@
             <input type="password" id="authPasswordInput" value="" placeholder="••••••••" autocomplete="current-password" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
           </div>
 
-          <div style="display:flex; justify-content:flex-end; margin-bottom:14px;">
-            <a href="javascript:void(0)" onclick="openForgotPasswordView(document.getElementById('authUsernameInput')?.value)" style="color:#38bdf8; font-size:0.75rem; text-decoration:none; font-weight:600;">Forgot Password?</a>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <a href="javascript:void(0)" onclick="openChangePasswordView(document.getElementById('authUsernameInput')?.value)" style="color:#38bdf8; font-size:0.75rem; text-decoration:none; font-weight:600;">🔄 Change Password</a>
+            <a href="javascript:void(0)" onclick="openForgotPasswordView(document.getElementById('authUsernameInput')?.value)" style="color:#cbd5e1; font-size:0.75rem; text-decoration:none; font-weight:600;">Forgot Password?</a>
           </div>
 
           <div id="authAlertBanner" style="display:none; padding:8px 12px; border-radius:6px; font-size:0.78rem; margin-bottom:14px;"></div>
@@ -4137,7 +4143,10 @@
                 <input type="checkbox" id="userRememberMeCheckbox" style="accent-color:var(--champagne-gold, #C5A46D); cursor:pointer;" checked />
                 <span>Remember ID &amp; Credentials</span>
               </label>
-              <a href="javascript:void(0)" onclick="openForgotPasswordView(document.getElementById('userUsernameInput')?.value)" style="color:#38bdf8; font-size:0.75rem; text-decoration:none; font-weight:600;">Forgot Password?</a>
+              <div style="display:flex; gap:12px; align-items:center;">
+                <a href="javascript:void(0)" onclick="openChangePasswordView(document.getElementById('userUsernameInput')?.value)" style="color:#38bdf8; font-size:0.75rem; text-decoration:none; font-weight:600;">Change Password</a>
+                <a href="javascript:void(0)" onclick="openForgotPasswordView(document.getElementById('userUsernameInput')?.value)" style="color:#cbd5e1; font-size:0.75rem; text-decoration:none; font-weight:600;">Forgot Password?</a>
+              </div>
             </div>
 
             <div id="userAlertBanner" style="display:none; padding:8px 12px; border-radius:6px; font-size:0.78rem; margin-bottom:14px;"></div>
@@ -4183,6 +4192,48 @@
 
             <button class="btn btn-primary" style="width:100%; padding:11px; font-weight:700; background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#ffffff;" onclick="initiateSmtpNewUserRegister()">
               🚀 Register &amp; Send Verification OTP
+            </button>
+          </div>
+        </div>
+
+        <!-- 3B. CHANGE PASSWORD SECTION -->
+        <div id="authSectionChangePassword" style="display:none;">
+          <div style="text-align:center; margin-bottom:14px;">
+            <div style="font-size:2rem; margin-bottom:4px;">🔑</div>
+            <div style="font-weight:800; font-size:1.02rem; color:#f8fafc;">Change Account Password</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
+              Update your password by verifying your current password credentials.
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:600;">Account Email Address:</label>
+            <input type="email" id="changePasswordEmailInput" placeholder="e.g. raj079851@gmail.com" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:600;">Current Password:</label>
+            <input type="password" id="changePasswordCurrentInput" placeholder="••••••••" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:600;">New Password (min 6 characters):</label>
+            <input type="password" id="changePasswordNewInput" placeholder="••••••••" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:600;">Confirm New Password:</label>
+            <input type="password" id="changePasswordConfirmInput" placeholder="••••••••" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+          </div>
+
+          <div id="changePasswordAlertBanner" style="display:none; padding:8px 12px; border-radius:6px; font-size:0.78rem; margin-bottom:14px;"></div>
+
+          <div style="display:flex; gap:10px;">
+            <button type="button" class="btn btn-primary" style="flex:1; padding:11px; font-weight:700; background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#ffffff;" onclick="submitChangePassword()">
+              💾 Update Password
+            </button>
+            <button type="button" class="btn btn-outline" style="width:auto; padding:11px 14px;" onclick="cancelChangePassword()">
+              ← Back
             </button>
           </div>
         </div>
@@ -11087,6 +11138,14 @@ result = df.describe()
         if (!stored) {
           const defaults = [
             {
+              id: "usr_admin_raj",
+              email: "raj079851@gmail.com",
+              username: "raj079851@gmail.com",
+              full_name: "Super Administrator",
+              role: "Admin",
+              password: "821091"
+            },
+            {
               id: "usr_admin_default",
               email: "admin@datamind.ai",
               username: "admin",
@@ -11109,11 +11168,18 @@ result = df.describe()
         try {
           const list = JSON.parse(stored);
           if (Array.isArray(list)) {
-            // Strip any legacy personal admin details from previous sessions on this device
-            const cleaned = list.filter(u => u && u.email !== "raj079851@gmail.com" && u.username !== "raj079851@gmail.com");
-            if (cleaned.length !== list.length) {
-              this.saveUsers(cleaned);
-              return cleaned;
+            // Ensure default raj079851@gmail.com admin account exists in client store
+            const hasRaj = list.some(u => u && (u.email === "raj079851@gmail.com" || u.username === "raj079851@gmail.com"));
+            if (!hasRaj) {
+              list.unshift({
+                id: "usr_admin_raj",
+                email: "raj079851@gmail.com",
+                username: "raj079851@gmail.com",
+                full_name: "Super Administrator",
+                role: "Admin",
+                password: "821091"
+              });
+              this.saveUsers(list);
             }
             return list;
           }
@@ -11178,6 +11244,21 @@ result = df.describe()
         if (idx !== -1) users[idx] = user;
         this.saveUsers(users);
         return { success: true, message: "Password updated successfully." };
+      },
+      changePassword(email, currentPassword, newPassword) {
+        const user = this.findUser(email);
+        if (!user) {
+          return { success: false, status: 404, message: "No account found with this email address." };
+        }
+        if (user.password !== currentPassword) {
+          return { success: false, status: 401, message: "Current password is incorrect. Please verify your credentials." };
+        }
+        user.password = newPassword;
+        const users = this.getUsers();
+        const idx = users.findIndex(u => u.id === user.id);
+        if (idx !== -1) users[idx] = user;
+        this.saveUsers(users);
+        return { success: true, message: "Password successfully changed!" };
       }
     };
 
@@ -11261,6 +11342,11 @@ result = df.describe()
         if (activeCard) activeCard.style.display = "none";
       }
 
+      const adminInp = document.getElementById("authUsernameInput");
+      if (adminInp && !adminInp.value) {
+        adminInp.value = "raj079851@gmail.com";
+      }
+
       switchAuthMainMode(defaultMode);
     }
 
@@ -11289,10 +11375,23 @@ result = df.describe()
         return;
       }
 
+      const changeSec = document.getElementById("authSectionChangePassword");
+
+      if (mode === "change_password") {
+        if (adminSec) adminSec.style.display = "none";
+        if (userSec) userSec.style.display = "none";
+        if (otpSec) otpSec.style.display = "none";
+        if (forgotSec) forgotSec.style.display = "none";
+        if (changeSec) changeSec.style.display = "block";
+        if (primaryTabs) primaryTabs.style.display = "none";
+        return;
+      }
+
       if (mode === "forgot_password") {
         if (adminSec) adminSec.style.display = "none";
         if (userSec) userSec.style.display = "none";
         if (otpSec) otpSec.style.display = "none";
+        if (changeSec) changeSec.style.display = "none";
         if (forgotSec) forgotSec.style.display = "block";
         if (primaryTabs) primaryTabs.style.display = "none";
         return;
@@ -11301,6 +11400,7 @@ result = df.describe()
       if (primaryTabs) primaryTabs.style.display = "flex";
       if (otpSec) otpSec.style.display = "none";
       if (forgotSec) forgotSec.style.display = "none";
+      if (changeSec) changeSec.style.display = "none";
 
       if (btnAdmin) btnAdmin.className = "btn btn-outline";
       if (btnUser) btnUser.className = "btn btn-outline";
@@ -11540,14 +11640,35 @@ result = df.describe()
           const data = await resp.json();
 
           if (!resp.ok) {
+            // Invalid credentials: DO NOT LOGIN!
             if (alertBox) {
               alertBox.style.display = "block";
               alertBox.style.background = "rgba(239,68,68,0.15)";
               alertBox.style.border = "1px solid #ef4444";
               alertBox.style.color = "#fca5a5";
-              alertBox.textContent = data.detail || "Invalid email or password. Please verify credentials.";
+              alertBox.textContent = data.detail || "Invalid email or password. Please check your credentials.";
+              alertBox.classList.remove("auth-shake");
+              void alertBox.offsetWidth;
+              alertBox.classList.add("auth-shake");
             }
             logAuditEvent("AUTH_LOGIN_FAILED", uname, "Admin", "FAILED", data.detail || "Authentication rejected");
+            return;
+          }
+
+          // Verify user role is administrator
+          const userRole = (data.user.role || "").toLowerCase();
+          if (userRole !== "admin") {
+            if (alertBox) {
+              alertBox.style.display = "block";
+              alertBox.style.background = "rgba(239,68,68,0.15)";
+              alertBox.style.border = "1px solid #ef4444";
+              alertBox.style.color = "#fca5a5";
+              alertBox.textContent = "This email does not have administrator privileges. Please use the User Sign In tab.";
+              alertBox.classList.remove("auth-shake");
+              void alertBox.offsetWidth;
+              alertBox.classList.add("auth-shake");
+            }
+            logAuditEvent("AUTH_LOGIN_FAILED", uname, "Admin", "FAILED", "Non-admin role rejected on admin portal");
             return;
           }
 
@@ -11751,8 +11872,139 @@ result = df.describe()
     }
 
     function cancelForgotPassword() {
-      switchAuthMainMode("user");
-      switchUserSubTab("existing");
+      switchAuthMainMode("admin");
+    }
+
+    let changePasswordReturnMode = "admin";
+
+    function openChangePasswordView(presetEmail = "") {
+      const currentMode = document.getElementById("authSectionAdmin")?.style.display !== "none" ? "admin" : "user";
+      changePasswordReturnMode = currentMode;
+      switchAuthMainMode("change_password");
+
+      const emailInp = document.getElementById("changePasswordEmailInput");
+      if (emailInp) {
+        emailInp.value = presetEmail || (currentAuthUser?.email || "raj079851@gmail.com");
+      }
+      const curInp = document.getElementById("changePasswordCurrentInput");
+      if (curInp) { curInp.value = ""; curInp.focus(); }
+      const newInp = document.getElementById("changePasswordNewInput");
+      if (newInp) newInp.value = "";
+      const confInp = document.getElementById("changePasswordConfirmInput");
+      if (confInp) confInp.value = "";
+
+      const banner = document.getElementById("changePasswordAlertBanner");
+      if (banner) banner.style.display = "none";
+    }
+
+    function cancelChangePassword() {
+      switchAuthMainMode(changePasswordReturnMode || "admin");
+    }
+
+    async function submitChangePassword() {
+      const email = (document.getElementById("changePasswordEmailInput")?.value || "").trim().toLowerCase();
+      const currentPwd = document.getElementById("changePasswordCurrentInput")?.value || "";
+      const newPwd = document.getElementById("changePasswordNewInput")?.value || "";
+      const confirmPwd = document.getElementById("changePasswordConfirmInput")?.value || "";
+      const banner = document.getElementById("changePasswordAlertBanner");
+
+      function showChangeError(msg) {
+        if (!banner) return;
+        banner.style.display = "block";
+        banner.style.background = "rgba(239,68,68,0.15)";
+        banner.style.border = "1px solid #ef4444";
+        banner.style.color = "#fca5a5";
+        banner.textContent = msg;
+        banner.classList.remove("auth-shake");
+        void banner.offsetWidth;
+        banner.classList.add("auth-shake");
+      }
+
+      if (!email || !email.includes("@")) {
+        showChangeError("Please enter a valid email address.");
+        return;
+      }
+      if (!currentPwd) {
+        showChangeError("Please enter your current password.");
+        return;
+      }
+      if (!newPwd || newPwd.length < 6) {
+        showChangeError("New password must be at least 6 characters in length.");
+        return;
+      }
+      if (newPwd !== confirmPwd) {
+        showChangeError("New password and confirmation do not match.");
+        return;
+      }
+
+      if (banner) {
+        banner.style.display = "block";
+        banner.style.background = "rgba(56,189,248,0.12)";
+        banner.style.border = "1px solid #38bdf8";
+        banner.style.color = "#bae6fd";
+        banner.textContent = "Updating account password...";
+      }
+
+      // 1. Try PostgreSQL API endpoint if reachable
+      if (API_BASE_URL) {
+        try {
+          const resp = await fetch(`${API_BASE_URL}/api/auth/change-password`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: email,
+              current_password: currentPwd,
+              new_password: newPwd
+            })
+          });
+
+          const data = await resp.json();
+          if (!resp.ok) {
+            showChangeError(data.detail || "Failed to update password. Please check your credentials.");
+            return;
+          }
+
+          // Also update client auth store
+          clientAuthManager.changePassword(email, currentPwd, newPwd);
+
+          notifyTaskSuccess("Password Changed", "Your password has been successfully updated! Please sign in with your new password.");
+          if (banner) {
+            banner.style.display = "block";
+            banner.style.background = "rgba(16,185,129,0.15)";
+            banner.style.border = "1px solid #10b981";
+            banner.style.color = "#6ee7b7";
+            banner.textContent = "Password updated successfully! Redirecting to sign in...";
+          }
+
+          setTimeout(() => {
+            cancelChangePassword();
+          }, 1200);
+          return;
+
+        } catch (err) {
+          console.warn("Backend API unavailable for password change, attempting client store:", err);
+        }
+      }
+
+      // 2. Client auth store fallback
+      const cRes = clientAuthManager.changePassword(email, currentPwd, newPwd);
+      if (!cRes.success) {
+        showChangeError(cRes.message || "Failed to change password.");
+        return;
+      }
+
+      notifyTaskSuccess("Password Changed", "Your password has been successfully updated!");
+      if (banner) {
+        banner.style.display = "block";
+        banner.style.background = "rgba(16,185,129,0.15)";
+        banner.style.border = "1px solid #10b981";
+        banner.style.color = "#6ee7b7";
+        banner.textContent = "Password updated successfully!";
+      }
+
+      setTimeout(() => {
+        cancelChangePassword();
+      }, 1000);
     }
 
     async function sendRecoveryEmailOtp() {
@@ -12769,13 +13021,7 @@ result = df.describe()
         const storedUser = localStorage.getItem("datamind_user") || sessionStorage.getItem("datamind_user");
         if (storedToken && storedUser) {
           const parsed = JSON.parse(storedUser);
-          if (parsed && (parsed.email === "raj079851@gmail.com" || parsed.username === "raj079851@gmail.com" || storedToken === "dmk_session_admin_raj" || storedToken === "dmk_session_admin_local")) {
-            localStorage.removeItem("datamind_token");
-            localStorage.removeItem("datamind_user");
-            sessionStorage.removeItem("datamind_token");
-            sessionStorage.removeItem("datamind_user");
-            currentAuthUser = null;
-          } else if (parsed && (parsed.username || parsed.email)) {
+          if (parsed && (parsed.username || parsed.email)) {
             currentAuthUser = parsed;
             currentAuthUser.token = storedToken;
           } else {

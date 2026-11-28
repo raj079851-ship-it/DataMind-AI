@@ -60,7 +60,7 @@ def seed_database():
             {
                 "full_name": "Super Administrator",
                 "email": "raj079851@gmail.com",
-                "password": "Admin@123",
+                "password": "821091",
                 "role": "admin"
             },
             {

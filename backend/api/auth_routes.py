@@ -29,6 +29,7 @@ from backend.database.schemas import (
     VerifyOtpRequest,
     ForgotPasswordSendOtpRequest,
     ForgotPasswordResetRequest,
+    ChangePasswordRequest,
     SmtpConfigRequest,
     SmtpTestRequest
 )
@@ -268,6 +269,53 @@ def verify_otp_endpoint(req: VerifyOtpRequest, request: Request, db: Session = D
     return {"status": "success", "message": "OTP verified successfully."}
 
 
+
+@router.post("/change-password")
+def change_password_endpoint(req: ChangePasswordRequest, request: Request, db: Session = Depends(get_db)):
+    """
+    Allows authenticated or verified users to update their password by validating current password.
+    """
+    clean_email = req.email.strip().lower()
+    user = UserRepository.get_by_email(db, clean_email)
+
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No account found with this email address."
+        )
+
+    # Validate current password
+    if not AuthService.verify_password(req.current_password, user.password_hash):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Current password is incorrect. Please verify your credentials."
+        )
+
+    # Hash new password with bcrypt and update
+    new_hash = AuthService.hash_password(req.new_password)
+    UserRepository.update_password(db, clean_email, new_hash)
+
+    client_ip = request.client.host if request.client else "127.0.0.1"
+    user_agent = request.headers.get("user-agent", "Unknown")
+
+    AuditLogRepository.log(
+        db=db,
+        action="PASSWORD_CHANGED",
+        resource_type="USER",
+        resource_id=str(user.id),
+        user_id=user.id,
+        ip_address=client_ip,
+        user_agent=user_agent,
+        metadata={"email": clean_email}
+    )
+
+    return {
+        "status": "success",
+        "message": "Password successfully changed! Please sign in with your new password.",
+        "email": clean_email
+    }
+
+
 # ---------------- FORGOT PASSWORD RECOVERY ----------------
 @router.post("/forgot-password/send-otp")
 def forgot_password_send_otp(req: ForgotPasswordSendOtpRequest, request: Request, db: Session = Depends(get_db)):
@@ -319,7 +367,8 @@ def forgot_password_send_otp(req: ForgotPasswordSendOtpRequest, request: Request
 
 
 @router.post("/forgot-password/reset")
-def forgot_password_reset(req: ForgotPasswordResetRequest, request: Request, db: Session = Depends(get_db)):
+def forgot_password_reset(req: ForgotPasswordResetRequest,
+    ChangePasswordRequest, request: Request, db: Session = Depends(get_db)):
     """
     Verifies recovery OTP and updates the user's password in PostgreSQL.
     """
