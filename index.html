@@ -4203,7 +4203,7 @@
         <div id="authSectionAdmin">
           <div style="margin-bottom:12px;">
             <label style="display:block; font-size:0.75rem; color:#94a3b8; margin-bottom:4px; font-weight:600;">Admin Email or Username:</label>
-            <input type="text" id="authUsernameInput" value="raj079851@gmail.com" placeholder="Enter admin email or username" autocomplete="username" class="auth-input-field" />
+            <input type="text" id="authUsernameInput" value="" placeholder="Enter admin email or username" autocomplete="username" class="auth-input-field" />
           </div>
 
           <div style="margin-bottom:8px;">
@@ -11409,10 +11409,7 @@ result = df.describe()
         if (activeCard) activeCard.style.display = "none";
       }
 
-      const adminInp = document.getElementById("authUsernameInput");
-      if (adminInp && !adminInp.value) {
-        adminInp.value = "raj079851@gmail.com";
-      }
+      // Admin email field left blank - user must enter registered admin email
 
       switchAuthMainMode(defaultMode);
     }
@@ -11659,6 +11656,7 @@ result = df.describe()
     // SECURE CREDENTIAL AUTHENTICATION (POSTGRESQL BACKEND)
     // -------------------------------------------------------------
     async function submitSecureAdminLogin() {
+      const REGISTERED_ADMIN_EMAIL = "raj079851@gmail.com";
       const uname = (document.getElementById("authUsernameInput")?.value || "").trim();
       const pwd = document.getElementById("authPasswordInput")?.value || "";
       const alertBox = document.getElementById("authAlertBanner");
@@ -11671,6 +11669,22 @@ result = df.describe()
           alertBox.style.color = "#fca5a5";
           alertBox.textContent = "Please enter both admin email and password.";
         }
+        return;
+      }
+
+      // Gate: Only allow the registered admin email
+      if (uname.toLowerCase() !== REGISTERED_ADMIN_EMAIL.toLowerCase()) {
+        if (alertBox) {
+          alertBox.style.display = "block";
+          alertBox.style.background = "rgba(239,68,68,0.15)";
+          alertBox.style.border = "1px solid #ef4444";
+          alertBox.style.color = "#fca5a5";
+          alertBox.innerHTML = "⚠️ <span>Access denied. Only the registered administrator email can sign in to the Admin panel.</span>";
+          alertBox.classList.remove("auth-shake");
+          void alertBox.offsetWidth;
+          alertBox.classList.add("auth-shake");
+        }
+        logAuditEvent("AUTH_LOGIN_FAILED", uname, "Admin", "FAILED", "Unregistered email rejected on admin portal");
         return;
       }
 
@@ -11914,10 +11928,28 @@ result = df.describe()
       saveUserLoginToDatabase("USER_PASSWORD", "User logged in with verified credentials");
     }
 
+    let _forgotPasswordCalledFromAdmin = false;
+
     function openForgotPasswordView(presetEmail = "") {
+      const REGISTERED_ADMIN_EMAIL = "raj079851@gmail.com";
+      // Detect admin context BEFORE switchAuthMainMode hides the admin section
+      const adminSecVisible = document.getElementById("authSectionAdmin")?.style.display === "block";
+      _forgotPasswordCalledFromAdmin = adminSecVisible;
       switchAuthMainMode("forgot_password");
       const emailInp = document.getElementById("recoveryEmailInput");
-      if (emailInp && presetEmail) emailInp.value = presetEmail;
+      if (emailInp) {
+        if (_forgotPasswordCalledFromAdmin) {
+          emailInp.value = REGISTERED_ADMIN_EMAIL;
+          emailInp.readOnly = true;
+          emailInp.style.opacity = "0.7";
+          emailInp.title = "Recovery OTP will be sent to the registered admin email only.";
+        } else {
+          emailInp.readOnly = false;
+          emailInp.style.opacity = "1";
+          emailInp.title = "";
+          if (presetEmail) emailInp.value = presetEmail;
+        }
+      }
       const step2 = document.getElementById("recoveryStep2Section");
       if (step2) step2.style.display = "none";
       const banner = document.getElementById("recoveryAlertBanner");
@@ -12178,6 +12210,7 @@ result = df.describe()
     // EMAIL OTP AUTHENTICATION FLOWS (REAL SMTP ONLY)
     // -------------------------------------------------------------
     async function initiateSmtpOtpLogin() {
+      const REGISTERED_ADMIN_EMAIL = "raj079851@gmail.com";
       const uname = (document.getElementById("authUsernameInput")?.value || "").trim();
       const alertBox = document.getElementById("authAlertBanner");
 
@@ -12193,6 +12226,21 @@ result = df.describe()
       }
 
       const targetEmail = uname.toLowerCase();
+
+      // Gate: Only allow OTP login for registered admin email
+      if (targetEmail !== REGISTERED_ADMIN_EMAIL.toLowerCase()) {
+        if (alertBox) {
+          alertBox.style.display = "block";
+          alertBox.style.background = "rgba(239,68,68,0.15)";
+          alertBox.style.border = "1px solid #ef4444";
+          alertBox.style.color = "#fca5a5";
+          alertBox.innerHTML = "⚠️ <span>Access denied. OTP can only be sent to the registered administrator email.</span>";
+          alertBox.classList.remove("auth-shake");
+          void alertBox.offsetWidth;
+          alertBox.classList.add("auth-shake");
+        }
+        return;
+      }
 
       if (alertBox) {
         alertBox.style.display = "block";
