@@ -4152,9 +4152,7 @@
 
   <!-- ENTERPRISE AUTHENTICATION & LOGIN GATE MODAL -->
       <div id="authModal" class="auth-modal-backdrop" onclick="if(event.target===this) closeAuthModal();">
-    <!-- 3D Star Twinkling at Night Background Canvas -->
-    <canvas id="authStarfieldCanvas" style="position:fixed; top:0; left:0; width:100vw; height:100vh; pointer-events:none; z-index:1;"></canvas>
-    <div class="auth-modal-card" style="position:relative; z-index:10;">
+    <div class="auth-modal-card">
       <!-- 1. Header with Shield Logo, Title, Subtitle, and Close Button -->
       <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px 14px 20px; border-bottom:1px solid rgba(255,255,255,0.08);">
         <div style="display:flex; align-items:center; gap:10px;">
@@ -11360,230 +11358,6 @@ result = df.describe()
       } catch (err) {}
     }
 
-    // =========================================================================
-    // 3D Starfield & Twinkling Night Sky Engine (Login Page Ambient Backdrop)
-    // =========================================================================
-    let starfieldAnimationId = null;
-    let starfieldCanvas = null;
-    let starfieldCtx = null;
-    let starfieldStars = [];
-    let starfieldShootingStars = [];
-    let starfieldMouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
-    let starfieldLastShootingStar = Date.now();
-
-    function initAuthStarfield() {
-      starfieldCanvas = document.getElementById("authStarfieldCanvas");
-      if (!starfieldCanvas) return;
-      starfieldCtx = starfieldCanvas.getContext("2d");
-      if (!starfieldCtx) return;
-
-      const numStars = 280;
-      starfieldStars = [];
-
-      for (let i = 0; i < numStars; i++) {
-        starfieldStars.push({
-          x: (Math.random() - 0.5) * 2400,
-          y: (Math.random() - 0.5) * 1600,
-          z: Math.random() * 1000 + 1,
-          size: Math.random() * 1.8 + 0.6,
-          baseAlpha: Math.random() * 0.5 + 0.35,
-          twinkleSpeed: Math.random() * 0.04 + 0.015,
-          twinklePhase: Math.random() * Math.PI * 2,
-          colorType: Math.random() < 0.65 ? 'white' : (Math.random() < 0.75 ? 'cyan' : 'gold')
-        });
-      }
-
-      window.addEventListener("resize", resizeAuthStarfield);
-      window.addEventListener("mousemove", onAuthStarfieldMouseMove);
-      resizeAuthStarfield();
-    }
-
-    function onAuthStarfieldMouseMove(e) {
-      const halfW = window.innerWidth / 2;
-      const halfH = window.innerHeight / 2;
-      starfieldMouse.targetX = (e.clientX - halfW) * 0.05;
-      starfieldMouse.targetY = (e.clientY - halfH) * 0.05;
-    }
-
-    function resizeAuthStarfield() {
-      if (!starfieldCanvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      starfieldCanvas.width = window.innerWidth * dpr;
-      starfieldCanvas.height = window.innerHeight * dpr;
-      if (starfieldCtx) {
-        starfieldCtx.setTransform(1, 0, 0, 1, 0, 0);
-        starfieldCtx.scale(dpr, dpr);
-      }
-    }
-
-    function createShootingStar() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const startX = Math.random() * w * 0.8;
-      const startY = Math.random() * (h * 0.4);
-      const angle = (Math.PI / 4) + (Math.random() - 0.5) * 0.3;
-      const speed = Math.random() * 12 + 10;
-      const length = Math.random() * 90 + 70;
-
-      return {
-        x: startX,
-        y: startY,
-        dx: Math.cos(angle) * speed,
-        dy: Math.sin(angle) * speed,
-        length: length,
-        life: 0,
-        maxLife: Math.random() * 30 + 35,
-        color: Math.random() > 0.4 ? 'rgba(56, 189, 248, ' : 'rgba(212, 175, 55, '
-      };
-    }
-
-    function renderAuthStarfield() {
-      if (!starfieldCtx || !starfieldCanvas) return;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const cx = w / 2;
-      const cy = h / 2;
-
-      // Smooth camera interpolation with mouse parallax
-      starfieldMouse.x += (starfieldMouse.targetX - starfieldMouse.x) * 0.05;
-      starfieldMouse.y += (starfieldMouse.targetY - starfieldMouse.y) * 0.05;
-
-      starfieldCtx.clearRect(0, 0, w, h);
-
-      const now = Date.now();
-      const time = now * 0.001;
-
-      // Render 3D Stars
-      const focalLength = 380;
-      const maxZ = 1000;
-      const speed = 0.45;
-
-      for (let i = 0; i < starfieldStars.length; i++) {
-        const star = starfieldStars[i];
-
-        star.z -= speed;
-        if (star.z <= 1) {
-          star.z = maxZ;
-          star.x = (Math.random() - 0.5) * 2400;
-          star.y = (Math.random() - 0.5) * 1600;
-        }
-
-        const rotAngle = 0.00015;
-        const cosR = Math.cos(rotAngle);
-        const sinR = Math.sin(rotAngle);
-        const rx = star.x * cosR - star.y * sinR;
-        const ry = star.x * sinR + star.y * cosR;
-        star.x = rx;
-        star.y = ry;
-
-        const k = focalLength / star.z;
-        const px = (star.x + starfieldMouse.x * (maxZ - star.z) * 0.05) * k + cx;
-        const py = (star.y + starfieldMouse.y * (maxZ - star.z) * 0.05) * k + cy;
-
-        if (px < -50 || px > w + 50 || py < -50 || py > h + 50) continue;
-
-        const depthRatio = Math.max(0, 1 - star.z / maxZ);
-        const radius = Math.max(0.7, star.size * depthRatio * 1.8);
-        const twinkle = Math.sin(time * star.twinkleSpeed * 60 + star.twinklePhase);
-        const alpha = Math.min(1, Math.max(0.12, star.baseAlpha + twinkle * 0.42));
-
-        let fillCol = `rgba(248, 250, 252, ${alpha})`;
-        let glowCol = `rgba(248, 250, 252, ${alpha * 0.5})`;
-        if (star.colorType === 'cyan') {
-          fillCol = `rgba(56, 189, 248, ${alpha})`;
-          glowCol = `rgba(56, 189, 248, ${alpha * 0.6})`;
-        } else if (star.colorType === 'gold') {
-          fillCol = `rgba(253, 224, 71, ${alpha})`;
-          glowCol = `rgba(212, 175, 55, ${alpha * 0.6})`;
-        }
-
-        if (depthRatio > 0.45 && alpha > 0.55) {
-          const glowGrad = starfieldCtx.createRadialGradient(px, py, 0, px, py, radius * 3.5);
-          glowGrad.addColorStop(0, glowCol);
-          glowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          starfieldCtx.fillStyle = glowGrad;
-          starfieldCtx.beginPath();
-          starfieldCtx.arc(px, py, radius * 3.5, 0, Math.PI * 2);
-          starfieldCtx.fill();
-
-          if (depthRatio > 0.65 && alpha > 0.7) {
-            starfieldCtx.strokeStyle = fillCol;
-            starfieldCtx.lineWidth = 0.75;
-            const spikeLen = radius * 4.2;
-            starfieldCtx.beginPath();
-            starfieldCtx.moveTo(px - spikeLen, py);
-            starfieldCtx.lineTo(px + spikeLen, py);
-            starfieldCtx.moveTo(px, py - spikeLen);
-            starfieldCtx.lineTo(px, py + spikeLen);
-            starfieldCtx.stroke();
-          }
-        }
-
-        starfieldCtx.fillStyle = fillCol;
-        starfieldCtx.beginPath();
-        starfieldCtx.arc(px, py, radius, 0, Math.PI * 2);
-        starfieldCtx.fill();
-      }
-
-      // Handle Occasional Shooting Star
-      if (now - starfieldLastShootingStar > 4500 && Math.random() < 0.035) {
-        starfieldShootingStars.push(createShootingStar());
-        starfieldLastShootingStar = now;
-      }
-
-      for (let s = starfieldShootingStars.length - 1; s >= 0; s--) {
-        const meteor = starfieldShootingStars[s];
-        meteor.x += meteor.dx;
-        meteor.y += meteor.dy;
-        meteor.life++;
-
-        const progress = meteor.life / meteor.maxLife;
-        const trailAlpha = Math.sin(progress * Math.PI) * 0.85;
-
-        if (trailAlpha > 0.02) {
-          const tailX = meteor.x - (meteor.dx / Math.hypot(meteor.dx, meteor.dy)) * meteor.length;
-          const tailY = meteor.y - (meteor.dy / Math.hypot(meteor.dx, meteor.dy)) * meteor.length;
-
-          const grad = starfieldCtx.createLinearGradient(tailX, tailY, meteor.x, meteor.y);
-          grad.addColorStop(0, meteor.color + '0)');
-          grad.addColorStop(0.7, meteor.color + (trailAlpha * 0.5) + ')');
-          grad.addColorStop(1, 'rgba(255, 255, 255, ' + trailAlpha + ')');
-
-          starfieldCtx.strokeStyle = grad;
-          starfieldCtx.lineWidth = 1.6;
-          starfieldCtx.lineCap = 'round';
-          starfieldCtx.beginPath();
-          starfieldCtx.moveTo(tailX, tailY);
-          starfieldCtx.lineTo(meteor.x, meteor.y);
-          starfieldCtx.stroke();
-        }
-
-        if (meteor.life >= meteor.maxLife) {
-          starfieldShootingStars.splice(s, 1);
-        }
-      }
-
-      starfieldAnimationId = requestAnimationFrame(renderAuthStarfield);
-    }
-
-    function startAuthStarfieldAnimation() {
-      if (!starfieldCanvas) initAuthStarfield();
-      if (!starfieldAnimationId) {
-        resizeAuthStarfield();
-        starfieldAnimationId = requestAnimationFrame(renderAuthStarfield);
-      }
-    }
-
-    function stopAuthStarfieldAnimation() {
-      if (starfieldAnimationId) {
-        cancelAnimationFrame(starfieldAnimationId);
-        starfieldAnimationId = null;
-      }
-      if (starfieldCtx && starfieldCanvas) {
-        starfieldCtx.clearRect(0, 0, starfieldCanvas.width, starfieldCanvas.height);
-      }
-    }
-
     function formatApiError(detail, fallback = "An unexpected error occurred.") {
       if (!detail) return fallback;
       if (typeof detail === "string") return detail;
@@ -11608,7 +11382,6 @@ result = df.describe()
     function openAuthModal(defaultMode = "user") {
       const modal = document.getElementById("authModal");
       if (modal) modal.style.display = "flex";
-      startAuthStarfieldAnimation();
 
       // Restore remembered ID / Credentials
       const remEmail = localStorage.getItem("datamind_remembered_email");
@@ -11647,7 +11420,6 @@ result = df.describe()
     function closeAuthModal() {
       const modal = document.getElementById("authModal");
       if (modal) modal.style.display = "none";
-      stopAuthStarfieldAnimation();
     }
 
     // Three Primary Options: 'user', 'register', 'admin', plus 'otp' and 'forgot_password'
