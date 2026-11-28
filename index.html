@@ -4151,7 +4151,7 @@
   </header>
 
   <!-- ENTERPRISE AUTHENTICATION & LOGIN GATE MODAL -->
-      <div id="authModal" class="auth-modal-backdrop" onclick="if(event.target===this) closeAuthModal();">
+      <div id="authModal" class="auth-modal-backdrop" onclick="if(event.target===this && currentAuthUser) closeAuthModal();">
     <div class="auth-modal-card">
       <!-- 1. Header with Shield Logo, Title, Subtitle, and Close Button -->
       <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px 14px 20px; border-bottom:1px solid rgba(255,255,255,0.08);">
@@ -4167,7 +4167,7 @@
             <div style="font-size:0.72rem; color:#94a3b8; font-weight:500; margin-top:1px;">Authentication &amp; Enterprise Access</div>
           </div>
         </div>
-        <button type="button" onclick="closeAuthModal()" style="width:28px; height:28px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#94a3b8; font-size:0.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.color='#ffffff';" onmouseout="this.style.background='rgba(255,255,255,0.05)';this.style.color='#94a3b8';" aria-label="Close">✕</button>
+        <button id="authModalCloseBtn" type="button" onclick="closeAuthModal()" style="width:28px; height:28px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#94a3b8; font-size:0.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.color='#ffffff';" onmouseout="this.style.background='rgba(255,255,255,0.05)';this.style.color='#94a3b8';" aria-label="Close">✕</button>
       </div>
 
       <div style="padding:18px 22px 22px 22px; flex:1; overflow-y:auto;">
@@ -4203,12 +4203,12 @@
         <div id="authSectionAdmin">
           <div style="margin-bottom:12px;">
             <label style="display:block; font-size:0.75rem; color:#94a3b8; margin-bottom:4px; font-weight:600;">Admin Email or Username:</label>
-            <input type="text" id="authUsernameInput" value="" placeholder="Enter admin email or username" autocomplete="username" class="auth-input-field" />
+            <input type="text" id="authUsernameInput" value="" placeholder="Enter admin email or username" autocomplete="off" class="auth-input-field" />
           </div>
 
           <div style="margin-bottom:8px;">
             <label style="display:block; font-size:0.75rem; color:#94a3b8; margin-bottom:4px; font-weight:600;">Admin Password:</label>
-            <input type="password" id="authPasswordInput" value="" placeholder="••••••••" autocomplete="current-password" class="auth-input-field" />
+            <input type="password" id="authPasswordInput" value="" placeholder="••••••••" autocomplete="new-password" class="auth-input-field" />
           </div>
 
           <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:14px;">
@@ -4243,12 +4243,12 @@
           <div id="userSubTabExisting">
             <div style="margin-bottom:12px;">
               <label style="display:block; font-size:0.75rem; color:#94a3b8; margin-bottom:4px; font-weight:600;">Email or Username:</label>
-              <input type="text" id="userUsernameInput" placeholder="e.g. sarah.connor@datamind.ai" class="auth-input-field" />
+              <input type="text" id="userUsernameInput" value="" placeholder="e.g. sarah.connor@datamind.ai" autocomplete="off" class="auth-input-field" />
             </div>
 
             <div style="margin-bottom:8px;">
               <label style="display:block; font-size:0.75rem; color:#94a3b8; margin-bottom:4px; font-weight:600;">Password:</label>
-              <input type="password" id="userPasswordInput" placeholder="••••••••" class="auth-input-field" />
+              <input type="password" id="userPasswordInput" value="" placeholder="••••••••" autocomplete="new-password" class="auth-input-field" />
             </div>
 
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -4276,7 +4276,7 @@
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
               <div>
                 <label style="display:block; font-size:0.73rem; color:#94a3b8; margin-bottom:3px; font-weight:600;">Full Name:</label>
-                <input type="text" id="regFullNameInput" placeholder="e.g. Sarah Connor" class="auth-input-field" />
+                <input type="text" id="regFullNameInput" value="" placeholder="e.g. Sarah Connor" autocomplete="off" class="auth-input-field" />
               </div>
               <div>
                 <label style="display:block; font-size:0.73rem; color:#94a3b8; margin-bottom:3px; font-weight:600;">Role Permission:</label>
@@ -4290,12 +4290,12 @@
 
             <div style="margin-bottom:10px;">
               <label style="display:block; font-size:0.73rem; color:#94a3b8; margin-bottom:3px; font-weight:600;">Email Address (For Account &amp; OTP):</label>
-              <input type="email" id="regEmailInput" placeholder="e.g. s.connor@cyberdyne.org" class="auth-input-field" />
+              <input type="email" id="regEmailInput" value="" placeholder="e.g. s.connor@cyberdyne.org" autocomplete="off" class="auth-input-field" />
             </div>
 
             <div style="margin-bottom:14px;">
               <label style="display:block; font-size:0.73rem; color:#94a3b8; margin-bottom:3px; font-weight:600;">Create Password (min 6 characters):</label>
-              <input type="password" id="regPasswordInput" placeholder="••••••••" class="auth-input-field" />
+              <input type="password" id="regPasswordInput" value="" placeholder="••••••••" autocomplete="new-password" class="auth-input-field" />
             </div>
 
             <div id="regAlertBanner" class="auth-alert-box"></div>
@@ -11379,19 +11379,36 @@ result = df.describe()
       return String(detail);
     }
 
+    function clearAllAuthInputs() {
+      const ids = [
+        "authUsernameInput",
+        "authPasswordInput",
+        "userUsernameInput",
+        "userPasswordInput",
+        "regFullNameInput",
+        "regEmailInput",
+        "regPasswordInput"
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      ["authAlertBanner", "userAlertBanner", "regAlertBanner"].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.style.display = "none";
+      });
+    }
+
     function openAuthModal(defaultMode = "user") {
       const modal = document.getElementById("authModal");
       if (modal) modal.style.display = "flex";
 
-      // Restore remembered ID / Credentials
-      const remEmail = localStorage.getItem("datamind_remembered_email");
+      // Never pre-fill email or password in Sign In, New User, or Admin
+      clearAllAuthInputs();
+
       const remCheckbox = document.getElementById("userRememberMeCheckbox");
-      const uInput = document.getElementById("userUsernameInput");
-      if (remEmail && uInput) {
-        uInput.value = remEmail;
-      }
       if (remCheckbox) {
-        remCheckbox.checked = localStorage.getItem("datamind_remember_me") !== "false";
+        remCheckbox.checked = localStorage.getItem("datamind_remember_me") === "true";
       }
 
       const activeCard = document.getElementById("authActiveSessionCard");
@@ -11415,6 +11432,16 @@ result = df.describe()
     }
 
     function closeAuthModal() {
+      if (!currentAuthUser) {
+        const modal = document.getElementById("authModal");
+        const card = modal ? modal.querySelector(".auth-modal-card") : null;
+        if (card) {
+          card.classList.remove("auth-shake");
+          void card.offsetWidth;
+          card.classList.add("auth-shake");
+        }
+        return;
+      }
       const modal = document.getElementById("authModal");
       if (modal) modal.style.display = "none";
     }
@@ -12971,20 +12998,17 @@ result = df.describe()
       }
       localStorage.removeItem("datamind_token");
       localStorage.removeItem("datamind_user");
+      sessionStorage.removeItem("datamind_token");
+      sessionStorage.removeItem("datamind_user");
       currentAuthUser = null;
       applyUserSessionUI();
-      closeAuthModal();
-      notifyTaskSuccess("Session Closed", "Signed out successfully.");
+      openAuthModal("user");
+      notifyTaskSuccess("Session Closed", "Signed out successfully. Please sign in to continue.");
     }
 
     function restoreUserSession() {
       try {
-        const isRemembered = localStorage.getItem("datamind_remember_me") === "true";
-        const remEmail = localStorage.getItem("datamind_remembered_email");
-        const uInput = document.getElementById("userUsernameInput");
-        if (uInput && remEmail && isRemembered) {
-          uInput.value = remEmail;
-        }
+        // Never pre-fill email input on session restore
 
         const storedToken = localStorage.getItem("datamind_token") || sessionStorage.getItem("datamind_token");
         const storedUser = localStorage.getItem("datamind_user") || sessionStorage.getItem("datamind_user");
@@ -13034,7 +13058,24 @@ result = df.describe()
 
       const roleIcons = { Admin: "👑", Analyst: "📊", "Data Engineer": "⚙️", Viewer: "👁️" };
 
+      const headerEl = document.querySelector("header.header");
+      const wrapperEl = document.querySelector(".app-wrapper");
+      const closeBtnEl = document.getElementById("authModalCloseBtn");
+
       if (!currentAuthUser) {
+        if (headerEl) {
+          headerEl.style.pointerEvents = "none";
+          headerEl.style.userSelect = "none";
+          headerEl.style.filter = "blur(8px)";
+          headerEl.inert = true;
+        }
+        if (wrapperEl) {
+          wrapperEl.style.pointerEvents = "none";
+          wrapperEl.style.userSelect = "none";
+          wrapperEl.style.filter = "blur(8px)";
+          wrapperEl.inert = true;
+        }
+        if (closeBtnEl) closeBtnEl.style.display = "none";
         if (logoSvg) logoSvg.style.display = "block";
         if (iconEl) iconEl.style.display = "none";
         if (topContainer) topContainer.title = "Login / Account • Click to Sign In or Register";
@@ -13047,6 +13088,20 @@ result = df.describe()
         }
         return;
       }
+
+      if (headerEl) {
+        headerEl.style.pointerEvents = "";
+        headerEl.style.userSelect = "";
+        headerEl.style.filter = "";
+        headerEl.inert = false;
+      }
+      if (wrapperEl) {
+        wrapperEl.style.pointerEvents = "";
+        wrapperEl.style.userSelect = "";
+        wrapperEl.style.filter = "";
+        wrapperEl.inert = false;
+      }
+      if (closeBtnEl) closeBtnEl.style.display = "flex";
 
       const icon = roleIcons[currentAuthUser.role] || "👤";
       if (logoSvg) logoSvg.style.display = "none";
@@ -14441,6 +14496,9 @@ result = df.describe()
     function init() {
       try { if (typeof window.updateNotifBadge === 'function') window.updateNotifBadge(); } catch(e){}
       try { restoreUserSession(); } catch(e) { console.warn("Restore session init:", e); }
+      if (!currentAuthUser) {
+        openAuthModal("user");
+      }
       try { initAuthDatabase(); } catch(e) {}
       initBrightnessTheme();
       initSpeechSynthesis();
@@ -33256,6 +33314,10 @@ LIMIT 10;</pre>
 
     // Hook into module switch to auto-init NLP and Registry modules
     document.addEventListener('DOMContentLoaded', function() {
+      try {
+        restoreUserSession();
+        if (!currentAuthUser) openAuthModal("user");
+      } catch(e) {}
       const _origSM = window.switchModule;
       window.switchModule = function(id) {
         if (typeof _origSM === 'function') _origSM(id);
