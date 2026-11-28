@@ -837,13 +837,9 @@
       box-shadow: 0 8px 24px rgba(153, 27, 27, 0.15) !important;
     }
 
-    /* Modals, Dialogs & Auth Gate */
-    body.day-theme .auth-modal-backdrop,
-    body.light-theme .auth-modal-backdrop {
-      background: rgba(17, 24, 39, 0.45) !important;
-    }
-    body.day-theme .auth-modal-card, body.day-theme .modal-content,
-    body.light-theme .auth-modal-card, body.light-theme .modal-content {
+    /* Modals & Dialogs (Auth Gate maintains luxury dark theme) */
+    body.day-theme .modal-content,
+    body.light-theme .modal-content {
       background: #FFFFFF !important;
       border: 1px solid #D1D5DB !important;
       color: #111827 !important;
@@ -1847,28 +1843,153 @@
       background: #090c14 !important;
     }
 
-    /* Enterprise Auth Modal & Security Studio */
+    /* Modern Enterprise Auth Modal & Security Studio (DataMind AI Premium Theme) */
     .auth-modal-backdrop {
       display: none;
       position: fixed;
       top: 0; left: 0; width: 100vw; height: 100vh;
-      background: rgba(7, 8, 11, 0.88);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(30, 58, 138, 0.42) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% 90%, rgba(212, 175, 55, 0.12) 0%, transparent 60%),
+        radial-gradient(circle at 15% 75%, rgba(14, 165, 233, 0.15) 0%, transparent 55%),
+        linear-gradient(180deg, #070a13 0%, #030712 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       z-index: 9999999;
       align-items: center;
       justify-content: center;
+      padding: 24px 16px;
+      overflow-y: auto;
+      box-sizing: border-box;
     }
     .auth-modal-card {
-      background: #0d101a;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 16px;
-      width: 90%;
-      max-width: 580px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(212, 175, 55, 0.14);
+      position: relative;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.90) 0%, rgba(8, 12, 24, 0.97) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.28) !important;
+      border-radius: 24px !important;
+      width: 100% !important;
+      max-width: 640px !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.14), 0 25px 65px -12px rgba(0, 0, 0, 0.9), 0 0 50px rgba(56, 189, 248, 0.12), 0 0 35px rgba(212, 175, 55, 0.08) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      animation: authModalSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+      color: #f8fafc !important;
+    }
+    @keyframes authModalSlideIn {
+      from { opacity: 0; transform: scale(0.96) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .auth-modal-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 8%; right: 8%; height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.9), rgba(212, 175, 55, 0.9), transparent);
+      pointer-events: none;
+      z-index: 10;
+    }
+    /* Auth Navigation Tabs & Active Golden Styling */
+    .auth-modal-card #authPrimaryTabs button.btn-primary,
+    .auth-modal-card #userSubTabExistingBtn.btn-primary,
+    .auth-modal-card #userSubTabNewBtn.btn-primary {
+      background: linear-gradient(135deg, #d4af37 0%, #b89628 100%) !important;
+      color: #07080b !important;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35) !important;
+      border: 1px solid rgba(212, 175, 55, 0.6) !important;
+    }
+    .auth-modal-card #authPrimaryTabs button.btn-outline,
+    .auth-modal-card #userSubTabExistingBtn.btn-outline,
+    .auth-modal-card #userSubTabNewBtn.btn-outline {
+      background: rgba(15, 23, 42, 0.6) !important;
+      color: #94a3b8 !important;
+      font-weight: 600 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: none !important;
+    }
+    .auth-modal-card #authPrimaryTabs button.btn-outline:hover,
+    .auth-modal-card #userSubTabExistingBtn.btn-outline:hover,
+    .auth-modal-card #userSubTabNewBtn.btn-outline:hover {
+      color: #ffffff !important;
+      border-color: rgba(56, 189, 248, 0.35) !important;
+      background: rgba(30, 41, 59, 0.7) !important;
+    }
+    .auth-input-field {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px !important;
+      font-size: 0.90rem !important;
+      border-radius: 12px !important;
+      background: rgba(10, 15, 29, 0.75) !important;
+      border: 1px solid rgba(56, 189, 248, 0.22) !important;
+      color: #f8fafc !important;
+      transition: all 0.2s ease !important;
+    }
+    .auth-input-field:focus {
+      border-color: #38bdf8 !important;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
+      outline: none !important;
+      background: rgba(13, 20, 38, 0.9) !important;
+    }
+    .auth-submit-gold {
+      width: 100%;
+      padding: 13px !important;
+      font-weight: 800 !important;
+      font-size: 0.96rem !important;
+      border-radius: 12px !important;
+      background: linear-gradient(135deg, #d4af37 0%, #b89628 100%) !important;
+      color: #07080b !important;
+      border: 1px solid rgba(212, 175, 55, 0.6) !important;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4), 0 0 0 1px rgba(212, 175, 55, 0.4) !important;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+    .auth-submit-gold:hover {
+      filter: brightness(1.08) !important;
+      transform: translateY(-1px) !important;
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.5), 0 0 12px rgba(212, 175, 55, 0.6) !important;
+    }
+    .auth-submit-gold:active {
+      transform: translateY(0) !important;
+    }
+    .auth-secondary-btn {
+      width: 100%;
+      padding: 11px 14px !important;
+      font-size: 0.88rem !important;
+      font-weight: 600 !important;
+      border-radius: 12px !important;
+      border: 1px solid rgba(56, 189, 248, 0.3) !important;
+      background: rgba(15, 23, 42, 0.7) !important;
+      color: #f8fafc !important;
+      cursor: pointer;
+      transition: all 0.22s ease !important;
+    }
+    .auth-secondary-btn:hover {
+      background: rgba(30, 41, 59, 0.85) !important;
+      border-color: rgba(56, 189, 248, 0.55) !important;
+      color: #38bdf8 !important;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.2) !important;
+    }
+    .auth-alert-box {
+      display: none;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+      line-height: 1.45;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.15);
+    }
+    @media (max-width: 640px) {
+      .auth-modal-card {
+        width: 95% !important;
+        border-radius: 18px !important;
+      }
     }
     .sec-tab-btn {
       width: auto !important;
@@ -4030,140 +4151,147 @@
   </header>
 
   <!-- ENTERPRISE AUTHENTICATION & LOGIN GATE MODAL -->
-  <div id="authModal" class="auth-modal-backdrop" onclick="if(event.target===this) closeAuthModal();">
-    <div class="auth-modal-card" style="max-width:440px; border-radius:14px; overflow:hidden;">
-      <!-- Modal Header -->
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; background:#1e293b; border-bottom:1px solid rgba(255,255,255,0.08);">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-size:1.3rem;">🛡️</span>
+    <div id="authModal" class="auth-modal-backdrop" onclick="if(event.target===this) closeAuthModal();">
+    <div class="auth-modal-card">
+      <!-- 1. Header with Shield Logo, Title, Subtitle, and Close Button -->
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:24px 28px 20px 28px; border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg, rgba(56,189,248,0.18) 0%, rgba(212,175,55,0.15) 100%); border:1px solid rgba(56,189,248,0.35); box-shadow:0 0 18px rgba(56,189,248,0.22); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4" stroke="#d4af37"/>
+            </svg>
+          </div>
           <div>
-            <div style="font-weight:800; font-size:1.02rem; color:#f8fafc;">Data<span class="brand-mind">Mind</span> AI Security Gate</div>
-            <div style="font-size:0.72rem; color:#94a3b8;">Authentication &amp; Enterprise Access</div>
+            <div style="font-weight:800; font-size:1.18rem; letter-spacing:-0.02em; color:#ffffff; line-height:1.25;">Data<span style="color:#d4af37;">Mind</span> AI Security Gate</div>
+            <div style="font-size:0.80rem; color:#94a3b8; font-weight:500; margin-top:2px;">Authentication &amp; Enterprise Access</div>
           </div>
         </div>
-        <button onclick="closeAuthModal()" style="background:none; border:none; color:#94a3b8; font-size:1.3rem; cursor:pointer; line-height:1;">✕</button>
+        <button type="button" onclick="closeAuthModal()" style="width:34px; height:34px; border-radius:10px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#94a3b8; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.12)';this.style.color='#ffffff';" onmouseout="this.style.background='rgba(255,255,255,0.05)';this.style.color='#94a3b8';" aria-label="Close">✕</button>
       </div>
 
-      <div style="padding:20px; flex:1; overflow-y:auto;">
-        <!-- Backend Connection & Deployment Status Bar -->
-        <div id="backendEnvironmentBar" style="margin-bottom:14px; padding:7px 12px; border-radius:8px; font-size:0.75rem; display:flex; justify-content:space-between; align-items:center; background:rgba(15,23,42,0.8); border:1px solid rgba(255,255,255,0.08);">
-          <div style="display:flex; align-items:center; gap:6px;">
-            <span id="backendStatusDot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981;"></span>
+      <div style="padding:24px 28px 28px 28px; flex:1; overflow-y:auto;">
+        <!-- 2. API Status Bar -->
+        <div id="backendEnvironmentBar" style="margin-bottom:18px; padding:9px 14px; border-radius:12px; font-size:0.78rem; display:flex; justify-content:space-between; align-items:center; background:rgba(15,23,42,0.65); border:1px solid rgba(56,189,248,0.22); box-shadow:0 2px 8px rgba(0,0,0,0.2);">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="backendStatusDot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></span>
             <span id="backendEnvLabel" style="color:#cbd5e1; font-weight:600;">API: Detecting...</span>
           </div>
-          <a href="javascript:void(0)" onclick="promptConfigureBackendUrl()" style="color:#38bdf8; text-decoration:none; font-weight:700; font-size:0.72rem;">⚙️ Set Backend URL</a>
+          <a href="javascript:void(0)" onclick="promptConfigureBackendUrl()" style="color:#38bdf8; text-decoration:none; font-weight:700; font-size:0.75rem; display:inline-flex; align-items:center; gap:4px; transition:color 0.2s;" onmouseover="this.style.color='#7dd3fc'" onmouseout="this.style.color='#38bdf8'">
+            <span>⚙️ Set Backend URL</span>
+          </a>
         </div>
 
         <!-- Active Session Card (shown when user is logged in) -->
-        <div id="authActiveSessionCard" style="display:none; margin-bottom:16px; padding:12px 14px; border-radius:10px; background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.3);">
+        <div id="authActiveSessionCard" style="display:none; margin-bottom:18px; padding:14px 16px; border-radius:14px; background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.3); box-shadow:0 4px 12px rgba(0,0,0,0.2);">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <span id="activeSessionIcon" style="font-size:1.5rem;">👤</span>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span id="activeSessionIcon" style="font-size:1.6rem;">👤</span>
               <div>
-                <div id="activeSessionName" style="font-weight:700; font-size:0.9rem; color:#f8fafc;">User Name</div>
-                <div id="activeSessionRole" style="font-size:0.74rem; color:#94a3b8;">Role: Analyst</div>
+                <div id="activeSessionName" style="font-weight:700; font-size:0.92rem; color:#f8fafc;">User Name</div>
+                <div id="activeSessionRole" style="font-size:0.76rem; color:#94a3b8;">Role: Analyst</div>
               </div>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
-              <button type="button" class="btn btn-outline" style="padding:6px 12px; font-size:0.75rem; border-color:rgba(239,68,68,0.4); color:#fca5a5;" onclick="submitLogoutAuth()">
+              <button type="button" class="btn btn-outline" style="padding:7px 14px; font-size:0.78rem; border-color:rgba(239,68,68,0.4); color:#fca5a5; border-radius:8px;" onclick="submitLogoutAuth()">
                 🚪 Sign Out
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Two Primary Options: User Sign In & Admin Portal -->
-        <div id="authPrimaryTabs" style="display:flex; gap:6px; margin-bottom:18px; background:rgba(15,23,42,0.6); padding:4px; border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
-          <button id="authMainTabUser" type="button" class="btn btn-primary" style="flex:1; padding:8px 8px; font-size:0.78rem; font-weight:700; border-radius:8px;" onclick="switchAuthMainMode('user')">
+        <!-- 3. Authentication Navigation Row 1: Sign In & Admin -->
+        <div id="authPrimaryTabs" style="display:flex; gap:8px; margin-bottom:16px; background:rgba(15,23,42,0.5); padding:5px; border-radius:14px; border:1px solid rgba(255,255,255,0.08);">
+          <button id="authMainTabUser" type="button" class="btn btn-primary auth-nav-btn" style="flex:1; padding:10px 14px; font-size:0.86rem; font-weight:700; border-radius:10px;" onclick="switchAuthMainMode('user')">
             👤 Sign In
           </button>
-          <button id="authMainTabAdmin" type="button" class="btn btn-outline" style="flex:1; padding:8px 8px; font-size:0.78rem; font-weight:700; border-radius:8px;" onclick="switchAuthMainMode('admin')">
+          <button id="authMainTabAdmin" type="button" class="btn btn-outline auth-nav-btn" style="flex:1; padding:10px 14px; font-size:0.86rem; font-weight:700; border-radius:10px;" onclick="switchAuthMainMode('admin')">
             👑 Admin
           </button>
         </div>
 
-        <!-- 1. ADMIN LOGIN SECTION -->
+        <!-- 4A. ADMIN LOGIN SECTION -->
         <div id="authSectionAdmin">
-          <div style="margin-bottom:14px;">
-            <label style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:600;">Admin Email or Username:</label>
-            <input type="text" id="authUsernameInput" value="raj079851@gmail.com" placeholder="Enter admin email or username" autocomplete="username" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+          <div style="margin-bottom:16px;">
+            <label style="display:block; font-size:0.80rem; color:#94a3b8; margin-bottom:6px; font-weight:600;">Admin Email or Username:</label>
+            <input type="text" id="authUsernameInput" value="raj079851@gmail.com" placeholder="Enter admin email or username" autocomplete="username" class="auth-input-field" />
           </div>
 
-          <div style="margin-bottom:8px;">
-            <label style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:600;">Admin Password:</label>
-            <input type="password" id="authPasswordInput" value="" placeholder="••••••••" autocomplete="current-password" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+          <div style="margin-bottom:10px;">
+            <label style="display:block; font-size:0.80rem; color:#94a3b8; margin-bottom:6px; font-weight:600;">Admin Password:</label>
+            <input type="password" id="authPasswordInput" value="" placeholder="••••••••" autocomplete="current-password" class="auth-input-field" />
           </div>
 
-          <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:14px;">
-            <a href="javascript:void(0)" onclick="openForgotPasswordView(document.getElementById('authUsernameInput')?.value)" style="color:#cbd5e1; font-size:0.75rem; text-decoration:none; font-weight:600;">Forgot Password?</a>
+          <div style="display:flex; justify-content:flex-end; align-items:center; margin-bottom:18px;">
+            <a href="javascript:void(0)" onclick="openForgotPasswordView(document.getElementById('authUsernameInput')?.value)" style="color:#cbd5e1; font-size:0.80rem; text-decoration:none; font-weight:600; transition:color 0.2s;" onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#cbd5e1'">Forgot Password?</a>
           </div>
 
-          <div id="authAlertBanner" style="display:none; padding:8px 12px; border-radius:6px; font-size:0.78rem; margin-bottom:14px;"></div>
+          <div id="authAlertBanner" class="auth-alert-box"></div>
 
-          <button class="btn btn-primary" style="width:100%; padding:11px; font-weight:700; background:linear-gradient(135deg, #d4af37 0%, #b89628 100%); color:#07080B; margin-bottom:10px;" onclick="submitSecureAdminLogin()">
+          <button class="btn btn-primary auth-submit-gold" style="margin-bottom:12px;" onclick="submitSecureAdminLogin()">
             👑 Sign In as Admin
           </button>
           <div style="display:flex; justify-content:center;">
-            <button class="btn btn-outline" style="width:100%; padding:8px 12px; font-size:0.76rem; border-color:rgba(255,255,255,0.15);" onclick="initiateSmtpOtpLogin()">
-              📧 Or Sign In with Email OTP
+            <button class="btn btn-outline auth-secondary-btn" onclick="initiateSmtpOtpLogin()">
+              📩 Or Sign In with Email OTP
             </button>
           </div>
         </div>
 
-        <!-- 2. USER LOGIN SECTION -->
+        <!-- 4B. USER LOGIN SECTION -->
         <div id="authSectionUser" style="display:none;">
-          <!-- User Sub-tabs -->
-          <div style="display:flex; gap:6px; margin-bottom:16px; border-bottom:1px solid var(--card-border); padding-bottom:8px;">
-            <button id="userSubTabExistingBtn" type="button" class="btn btn-primary" style="flex:1; padding:6px 10px; font-size:0.78rem; font-weight:600;" onclick="switchUserSubTab('existing')">
+          <!-- Navigation Row 2: Existing User & New User -->
+          <div style="display:flex; gap:8px; margin-bottom:18px; background:rgba(15,23,42,0.5); padding:5px; border-radius:14px; border:1px solid rgba(255,255,255,0.08);">
+            <button id="userSubTabExistingBtn" type="button" class="btn btn-primary auth-nav-btn" style="flex:1; padding:9px 12px; font-size:0.82rem; font-weight:700; border-radius:10px;" onclick="switchUserSubTab('existing')">
               🔑 Existing User
             </button>
-            <button id="userSubTabNewBtn" type="button" class="btn btn-outline" style="flex:1; padding:6px 10px; font-size:0.78rem; font-weight:600;" onclick="switchUserSubTab('new')">
+            <button id="userSubTabNewBtn" type="button" class="btn btn-outline auth-nav-btn" style="flex:1; padding:9px 12px; font-size:0.82rem; font-weight:700; border-radius:10px;" onclick="switchUserSubTab('new')">
               ✨ New User
             </button>
           </div>
 
           <!-- Sub-option 1: Existing User -->
           <div id="userSubTabExisting">
-            <div style="margin-bottom:14px;">
-              <label style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:600;">Email or Username:</label>
-              <input type="text" id="userUsernameInput" placeholder="e.g. sarah.connor@datamind.ai" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+            <div style="margin-bottom:16px;">
+              <label style="display:block; font-size:0.80rem; color:#94a3b8; margin-bottom:6px; font-weight:600;">Email or Username:</label>
+              <input type="text" id="userUsernameInput" placeholder="e.g. sarah.connor@datamind.ai" class="auth-input-field" />
             </div>
 
-            <div style="margin-bottom:8px;">
-              <label style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:600;">Password:</label>
-              <input type="password" id="userPasswordInput" placeholder="••••••••" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+            <div style="margin-bottom:10px;">
+              <label style="display:block; font-size:0.80rem; color:#94a3b8; margin-bottom:6px; font-weight:600;">Password:</label>
+              <input type="password" id="userPasswordInput" placeholder="••••••••" class="auth-input-field" />
             </div>
 
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-              <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.76rem; color:var(--text-muted); cursor:pointer;">
-                <input type="checkbox" id="userRememberMeCheckbox" style="accent-color:var(--champagne-gold, #C5A46D); cursor:pointer;" checked />
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+              <label style="display:inline-flex; align-items:center; gap:8px; font-size:0.80rem; color:#94a3b8; cursor:pointer;">
+                <input type="checkbox" id="userRememberMeCheckbox" style="accent-color:#d4af37; cursor:pointer; width:16px; height:16px;" checked />
                 <span>Remember ID &amp; Credentials</span>
               </label>
-              <a href="javascript:void(0)" onclick="openForgotPasswordView(document.getElementById('userUsernameInput')?.value)" style="color:#cbd5e1; font-size:0.75rem; text-decoration:none; font-weight:600;">Forgot Password?</a>
+              <a href="javascript:void(0)" onclick="openForgotPasswordView(document.getElementById('userUsernameInput')?.value)" style="color:#cbd5e1; font-size:0.80rem; text-decoration:none; font-weight:600; transition:color 0.2s;" onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#cbd5e1'">Forgot Password?</a>
             </div>
 
-            <div id="userAlertBanner" style="display:none; padding:8px 12px; border-radius:6px; font-size:0.78rem; margin-bottom:14px;"></div>
+            <div id="userAlertBanner" class="auth-alert-box"></div>
 
-            <button class="btn btn-primary" style="width:100%; padding:11px; font-weight:700; background:linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color:#ffffff; margin-bottom:10px;" onclick="submitSecureUserLogin()">
+            <button class="btn btn-primary auth-submit-gold" style="margin-bottom:12px;" onclick="submitSecureUserLogin()">
               🔑 Sign In
             </button>
             <div style="display:flex; justify-content:center;">
-              <button class="btn btn-outline" style="width:100%; padding:8px 12px; font-size:0.76rem; border-color:rgba(255,255,255,0.15);" onclick="initiateUserSmtpOtpLogin()">
-                📧 Or Sign In with Email OTP
+              <button class="btn btn-outline auth-secondary-btn" onclick="initiateUserSmtpOtpLogin()">
+                📩 Or Sign In with Email OTP
               </button>
             </div>
           </div>
 
           <!-- Sub-option 2: New User -->
           <div id="userSubTabNew" style="display:none;">
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
               <div>
-                <label style="display:block; font-size:0.74rem; color:var(--text-muted); margin-bottom:4px; font-weight:600;">Full Name:</label>
-                <input type="text" id="regFullNameInput" placeholder="e.g. Sarah Connor" style="width:100%; padding:9px 12px; font-size:0.84rem; border-radius:6px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+                <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-bottom:5px; font-weight:600;">Full Name:</label>
+                <input type="text" id="regFullNameInput" placeholder="e.g. Sarah Connor" class="auth-input-field" />
               </div>
               <div>
-                <label style="display:block; font-size:0.74rem; color:var(--text-muted); margin-bottom:4px; font-weight:600;">Role Permission:</label>
-                <select id="regRoleSelect" style="width:100%; padding:9px 12px; font-size:0.84rem; border-radius:6px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);">
+                <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-bottom:5px; font-weight:600;">Role Permission:</label>
+                <select id="regRoleSelect" class="auth-input-field" style="cursor:pointer;">
                   <option value="Analyst" selected>Data Analyst</option>
                   <option value="Data Engineer">Data Engineer</option>
                   <option value="Viewer">Viewer (Read-Only)</option>
@@ -4171,122 +4299,122 @@
               </div>
             </div>
 
-            <div style="margin-bottom:12px;">
-              <label style="display:block; font-size:0.74rem; color:var(--text-muted); margin-bottom:4px; font-weight:600;">Email Address (For Account &amp; OTP):</label>
-              <input type="email" id="regEmailInput" placeholder="e.g. s.connor@cyberdyne.org" style="width:100%; padding:9px 12px; font-size:0.84rem; border-radius:6px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+            <div style="margin-bottom:14px;">
+              <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-bottom:5px; font-weight:600;">Email Address (For Account &amp; OTP):</label>
+              <input type="email" id="regEmailInput" placeholder="e.g. s.connor@cyberdyne.org" class="auth-input-field" />
             </div>
 
-            <div style="margin-bottom:16px;">
-              <label style="display:block; font-size:0.74rem; color:var(--text-muted); margin-bottom:4px; font-weight:600;">Create Password (min 6 characters):</label>
-              <input type="password" id="regPasswordInput" placeholder="••••••••" style="width:100%; padding:9px 12px; font-size:0.84rem; border-radius:6px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+            <div style="margin-bottom:18px;">
+              <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-bottom:5px; font-weight:600;">Create Password (min 6 characters):</label>
+              <input type="password" id="regPasswordInput" placeholder="••••••••" class="auth-input-field" />
             </div>
 
-            <div id="regAlertBanner" style="display:none; padding:8px 12px; border-radius:6px; font-size:0.78rem; margin-bottom:12px;"></div>
+            <div id="regAlertBanner" class="auth-alert-box"></div>
 
-            <button class="btn btn-primary" style="width:100%; padding:11px; font-weight:700; background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#ffffff;" onclick="initiateSmtpNewUserRegister()">
+            <button class="btn btn-primary auth-submit-gold" style="margin-bottom:12px; background:linear-gradient(135deg, #10b981 0%, #059669 100%) !important; color:#ffffff !important; box-shadow:0 4px 18px rgba(16,185,129,0.35) !important;" onclick="initiateSmtpNewUserRegister()">
               🚀 Register &amp; Send Verification OTP
             </button>
           </div>
         </div>
 
-        <!-- 3. FORGOT PASSWORD / ACCOUNT RECOVERY SECTION -->
+        <!-- 5. FORGOT PASSWORD / ACCOUNT RECOVERY SECTION -->
         <div id="authSectionForgotPassword" style="display:none;">
-          <div style="text-align:center; margin-bottom:14px;">
-            <div style="font-size:2rem; margin-bottom:4px;">🔑</div>
-            <div style="font-weight:800; font-size:1.02rem; color:#f8fafc;">Account Recovery &amp; Password Reset</div>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
+          <div style="text-align:center; margin-bottom:18px;">
+            <div style="width:48px; height:48px; border-radius:14px; background:linear-gradient(135deg, rgba(56,189,248,0.18) 0%, rgba(212,175,55,0.15) 100%); border:1px solid rgba(56,189,248,0.35); box-shadow:0 0 18px rgba(56,189,248,0.22); display:inline-flex; align-items:center; justify-content:center; font-size:1.5rem; margin-bottom:8px;">🔑</div>
+            <div style="font-weight:800; font-size:1.1rem; color:#f8fafc;">Account Recovery &amp; Password Reset</div>
+            <div style="font-size:0.80rem; color:#94a3b8; margin-top:4px;">
               Enter your registered email address to receive a secure recovery code via email.
             </div>
           </div>
 
-          <div style="margin-bottom:14px;">
-            <label style="display:block; font-size:0.78rem; color:var(--text-muted); margin-bottom:5px; font-weight:600;">Registered Email Address:</label>
-            <input type="email" id="recoveryEmailInput" placeholder="e.g. name@example.com" style="width:100%; padding:10px 12px; font-size:0.88rem; border-radius:8px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+          <div style="margin-bottom:16px;">
+            <label style="display:block; font-size:0.80rem; color:#94a3b8; margin-bottom:6px; font-weight:600;">Registered Email Address:</label>
+            <input type="email" id="recoveryEmailInput" placeholder="e.g. name@example.com" class="auth-input-field" />
           </div>
 
-          <div id="recoveryAlertBanner" style="display:none; padding:8px 12px; border-radius:6px; font-size:0.78rem; margin-bottom:14px;"></div>
+          <div id="recoveryAlertBanner" class="auth-alert-box"></div>
 
-          <div id="recoveryStep1Buttons" style="display:flex; gap:10px; margin-bottom:14px;">
-            <button class="btn btn-primary" style="flex:1; padding:10px; font-weight:700; background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color:#ffffff;" onclick="sendRecoveryEmailOtp()">
+          <div id="recoveryStep1Buttons" style="display:flex; gap:12px; margin-bottom:14px;">
+            <button class="btn btn-primary auth-submit-gold" style="flex:1; padding:12px !important;" onclick="sendRecoveryEmailOtp()">
               📨 Send Recovery OTP via Email
             </button>
-            <button class="btn btn-outline" style="width:auto; padding:10px 14px;" onclick="cancelForgotPassword()">
+            <button class="btn btn-outline auth-secondary-btn" style="width:auto; padding:12px 18px !important;" onclick="cancelForgotPassword()">
               ← Back
             </button>
           </div>
 
-          <!-- Step 2: Enter OTP and Set New Password (revealed after OTP is sent) -->
-          <div id="recoveryStep2Section" style="display:none; border-top:1px solid var(--card-border); padding-top:14px; margin-top:10px;">
-            <div style="margin-bottom:12px;">
-              <label style="display:block; font-size:0.75rem; color:var(--text-muted); margin-bottom:4px; font-weight:600;">6-Digit Recovery OTP:</label>
-              <input type="text" id="recoveryOtpInput" maxlength="6" placeholder="0 0 0 0 0 0" style="width:100%; text-align:center; font-family:monospace; font-size:1.4rem; letter-spacing:0.25em; font-weight:800; padding:8px 12px; border-radius:6px; background:rgba(15,23,42,0.9); border:1.5px solid rgba(56,189,248,0.5); color:#ffffff;" />
+          <!-- Step 2: Enter OTP and Set New Password -->
+          <div id="recoveryStep2Section" style="display:none; border-top:1px solid rgba(255,255,255,0.08); padding-top:18px; margin-top:14px;">
+            <div style="margin-bottom:14px;">
+              <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-bottom:5px; font-weight:600; text-align:center;">6-Digit Recovery OTP:</label>
+              <input type="text" id="recoveryOtpInput" maxlength="6" placeholder="0 0 0 0 0 0" style="width:100%; text-align:center; font-family:monospace; font-size:1.5rem; letter-spacing:0.3em; font-weight:800; padding:10px 14px; border-radius:12px; background:rgba(10,15,29,0.85); border:1.5px solid rgba(56,189,248,0.5); color:#ffffff;" />
             </div>
 
-            <div style="margin-bottom:12px;">
-              <label style="display:block; font-size:0.75rem; color:var(--text-muted); margin-bottom:4px; font-weight:600;">New Password (min 6 characters):</label>
-              <input type="password" id="recoveryNewPasswordInput" placeholder="••••••••" style="width:100%; padding:9px 12px; font-size:0.86rem; border-radius:6px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+            <div style="margin-bottom:14px;">
+              <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-bottom:5px; font-weight:600;">New Password (min 6 characters):</label>
+              <input type="password" id="recoveryNewPasswordInput" placeholder="••••••••" class="auth-input-field" />
             </div>
 
-            <div style="margin-bottom:16px;">
-              <label style="display:block; font-size:0.75rem; color:var(--text-muted); margin-bottom:4px; font-weight:600;">Confirm New Password:</label>
-              <input type="password" id="recoveryConfirmPasswordInput" placeholder="••••••••" style="width:100%; padding:9px 12px; font-size:0.86rem; border-radius:6px; background:var(--card-bg); border:1px solid var(--card-border); color:var(--text-primary);" />
+            <div style="margin-bottom:18px;">
+              <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-bottom:5px; font-weight:600;">Confirm New Password:</label>
+              <input type="password" id="recoveryConfirmPasswordInput" placeholder="••••••••" class="auth-input-field" />
             </div>
 
-            <button class="btn btn-primary" style="width:100%; padding:11px; font-weight:700; background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#ffffff;" onclick="submitPasswordResetRecovery()">
+            <button class="btn btn-primary auth-submit-gold" style="width:100%; padding:13px; font-weight:800; background:linear-gradient(135deg, #10b981 0%, #059669 100%) !important; color:#ffffff !important; box-shadow:0 4px 18px rgba(16,185,129,0.35) !important;" onclick="submitPasswordResetRecovery()">
               🔐 Save New Password &amp; Continue
             </button>
           </div>
         </div>
 
-        <!-- 4. SHARED OTP VERIFICATION SCREEN (Offline OTP Removed) -->
+        <!-- 6. SHARED OTP VERIFICATION SCREEN -->
         <div id="authOtpView" style="display:none;">
-          <div style="text-align:center; margin-bottom:14px;">
-            <div style="font-size:2.2rem; margin-bottom:4px;">✉️</div>
-            <div style="font-weight:800; font-size:1.05rem; color:#f8fafc;">Enter Email Verification OTP</div>
-            <div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">
+          <div style="text-align:center; margin-bottom:16px;">
+            <div style="width:50px; height:50px; border-radius:14px; background:linear-gradient(135deg, rgba(56,189,248,0.18) 0%, rgba(212,175,55,0.15) 100%); border:1px solid rgba(56,189,248,0.35); box-shadow:0 0 18px rgba(56,189,248,0.22); display:inline-flex; align-items:center; justify-content:center; font-size:1.6rem; margin-bottom:8px;">✉️</div>
+            <div style="font-weight:800; font-size:1.1rem; color:#f8fafc;">Enter Email Verification OTP</div>
+            <div style="font-size:0.80rem; color:#94a3b8; margin-top:4px;">
               A 6-digit verification code has been dispatched to:
-              <br><strong id="otpTargetEmailBadge" style="color:var(--champagne-gold); font-size:0.85rem;">your.email@example.com</strong>
+              <br><strong id="otpTargetEmailBadge" style="color:#d4af37; font-size:0.88rem;">your.email@example.com</strong>
             </div>
           </div>
 
           <!-- Live Delivery Status Card -->
-          <div id="otpLiveDeliveryCard" style="margin-bottom:14px; padding:10px 14px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); border-radius:8px; font-size:0.78rem; text-align:left;">
+          <div id="otpLiveDeliveryCard" style="margin-bottom:16px; padding:12px 16px; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.3); border-radius:12px; font-size:0.80rem; text-align:left;">
             <div id="otpLiveEmailStatus" style="line-height:1.45;">
-              <span style="color:#10b981;">📨 <strong>Email Dispatched:</strong> Check your inbox at <span id="otpLiveTargetEmail" style="color:var(--champagne-gold); font-weight:700;">your email</span> for your code.</span>
+              <span style="color:#10b981;">📨 <strong>Email Dispatched:</strong> Check your inbox at <span id="otpLiveTargetEmail" style="color:#d4af37; font-weight:700;">your email</span> for your code.</span>
             </div>
-            <div style="margin-top:6px; font-size:0.71rem; color:var(--text-muted); border-top:1px dashed rgba(255,255,255,0.08); padding-top:6px;">
+            <div style="margin-top:8px; font-size:0.73rem; color:#94a3b8; border-top:1px dashed rgba(255,255,255,0.08); padding-top:8px;">
               💡 Please check your <strong>Inbox</strong>, <strong>Spam</strong>, or <strong>Promotions</strong> folder.
             </div>
           </div>
 
-          <div style="margin-bottom:14px;">
-            <label style="display:block; font-size:0.76rem; color:var(--text-muted); margin-bottom:6px; font-weight:600; text-align:center;">Enter 6-Digit OTP Code from Email:</label>
-            <input type="text" id="otpInputCode" maxlength="6" placeholder="0 0 0 0 0 0" style="width:100%; text-align:center; font-family:monospace; font-size:1.6rem; letter-spacing:0.35em; font-weight:800; padding:10px 12px; border-radius:8px; background:rgba(15,23,42,0.9); border:1.5px solid rgba(212,175,55,0.5); color:#ffffff;" />
+          <div style="margin-bottom:16px;">
+            <label style="display:block; font-size:0.78rem; color:#94a3b8; margin-bottom:8px; font-weight:600; text-align:center;">Enter 6-Digit OTP Code from Email:</label>
+            <input type="text" id="otpInputCode" maxlength="6" placeholder="0 0 0 0 0 0" style="width:100%; text-align:center; font-family:monospace; font-size:1.8rem; letter-spacing:0.35em; font-weight:800; padding:12px 14px; border-radius:12px; background:rgba(10,15,29,0.85); border:1.5px solid rgba(212,175,55,0.5); color:#ffffff; box-shadow:0 0 16px rgba(212,175,55,0.15);" />
           </div>
 
           <!-- Timer & Resend Controls -->
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:0.74rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-size:0.76rem;">
             <span id="otpCountdownTimer" style="color:#ef4444; font-weight:700;">⏱️ Expires in: 05:00</span>
-            <button type="button" id="otpResendBtn" class="btn btn-outline" style="width:auto; padding:3px 10px; font-size:0.72rem;" onclick="resendSmtpOtp()">
+            <button type="button" id="otpResendBtn" class="btn btn-outline" style="width:auto; padding:4px 12px; font-size:0.75rem; border-radius:8px;" onclick="resendSmtpOtp()">
               🔄 Resend OTP
             </button>
           </div>
 
-          <div id="otpAlertBanner" style="display:none; padding:8px 12px; border-radius:6px; font-size:0.78rem; margin-bottom:12px;"></div>
+          <div id="otpAlertBanner" class="auth-alert-box"></div>
 
-          <div style="display:flex; gap:10px;">
-            <button class="btn btn-primary" style="flex:1; padding:10px; font-weight:700; background:linear-gradient(135deg, #10b981 0%, #059669 100%); color:#ffffff;" onclick="verifyOtpAndLaunchSession()">
+          <div style="display:flex; gap:12px;">
+            <button class="btn btn-primary auth-submit-gold" style="flex:1; padding:12px !important; background:linear-gradient(135deg, #10b981 0%, #059669 100%) !important; color:#ffffff !important; box-shadow:0 4px 18px rgba(16,185,129,0.35) !important;" onclick="verifyOtpAndLaunchSession()">
               ✅ Verify OTP &amp; Continue
             </button>
-            <button class="btn btn-outline" style="width:auto; padding:10px 14px;" onclick="cancelOtpVerification()">
+            <button class="btn btn-outline auth-secondary-btn" style="width:auto; padding:12px 18px !important;" onclick="cancelOtpVerification()">
               ← Back
             </button>
           </div>
         </div>
 
-        <!-- Footer link to SMTP Mail settings -->
-        <div style="text-align:center; margin-top:16px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.06); font-size:0.72rem; color:var(--text-muted);">
-          <a href="javascript:void(0)" onclick="openSmtpConfigModal()" style="color:#64748b; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">
+        <!-- 7. Footer: SMTP Gateway Settings & Diagnostics -->
+        <div style="text-align:center; margin-top:20px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.08); font-size:0.76rem; color:#94a3b8;">
+          <a href="javascript:void(0)" onclick="openSmtpConfigModal()" style="color:#94a3b8; text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-weight:500; transition:color 0.2s;" onmouseover="this.style.color='#38bdf8'" onmouseout="this.style.color='#94a3b8'">
             <span>⚙️ SMTP Gateway Settings &amp; Diagnostics</span>
           </a>
         </div>
@@ -11589,7 +11717,7 @@ result = df.describe()
               alertBox.style.background = "rgba(239,68,68,0.15)";
               alertBox.style.border = "1px solid #ef4444";
               alertBox.style.color = "#fca5a5";
-              alertBox.textContent = formatApiError(data.detail, "Invalid email or password. Please check your credentials.");
+              alertBox.innerHTML = `⚠️ <span>${formatApiError(data.detail, "Invalid password. Please check your credentials.")}</span>`;
               alertBox.classList.remove("auth-shake");
               void alertBox.offsetWidth;
               alertBox.classList.add("auth-shake");
@@ -11723,7 +11851,7 @@ result = df.describe()
               alertBox.style.background = "rgba(239,68,68,0.15)";
               alertBox.style.border = "1px solid #ef4444";
               alertBox.style.color = "#fca5a5";
-              alertBox.textContent = formatApiError(data.detail, "Invalid email or password. Please check your credentials.");
+              alertBox.innerHTML = `⚠️ <span>${formatApiError(data.detail, "Invalid password. Please check your credentials.")}</span>`;
               alertBox.classList.remove("auth-shake");
               void alertBox.offsetWidth;
               alertBox.classList.add("auth-shake");
