@@ -11810,8 +11810,7 @@ result = df.describe()
               banner.style.background = "rgba(234,179,8,0.15)";
               banner.style.border = "1px solid #eab308";
               banner.style.color = "#fef08a";
-              const devBadge = data.dev_otp ? `<div style="margin-top:8px;padding:6px 10px;background:rgba(234,179,8,0.25);border:1px dashed #eab308;border-radius:4px;font-size:13px;color:#fff;">🔑 <strong>Recovery OTP (SMTP Inactive):</strong> <span style="font-family:monospace;letter-spacing:3px;font-weight:800;font-size:16px;color:#fef08a;">${data.dev_otp}</span></div>` : '';
-              banner.innerHTML = `⚠️ <strong>SMTP Delivery Notice:</strong> ${data.message}<br><button type="button" onclick="openSmtpConfigModal()" style="margin-top:6px;background:#38bdf8;color:#0f172a;border:none;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">⚙️ Configure Gmail / SMTP App Password</button>${devBadge}`;
+              banner.innerHTML = `⚠️ <strong>SMTP Delivery Notice:</strong> ${data.message}<br><button type="button" onclick="openSmtpConfigModal()" style="margin-top:6px;background:#38bdf8;color:#0f172a;border:none;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">⚙️ Configure Gmail / SMTP App Password</button>`;
               notifyTaskWarning("SMTP Not Configured", "Configure your Gmail App Password to receive real emails.");
             }
           }
@@ -11857,7 +11856,7 @@ result = df.describe()
         banner.style.background = "rgba(234,179,8,0.15)";
         banner.style.border = "1px solid #eab308";
         banner.style.color = "#fef08a";
-        banner.innerHTML = `🔑 <strong>GitHub Pages Demo Mode Recovery Code:</strong> <span style="font-family:monospace;letter-spacing:3px;font-weight:800;font-size:16px;color:#fef08a;">${clientOtp}</span><br><span style="font-size:11px;opacity:0.85;">(Valid for 5 minutes. Enter this code below to set your new password.)</span>`;
+        banner.innerHTML = `📨 <strong>Recovery Code Sent:</strong> A 6-digit recovery OTP has been dispatched to <code>${email}</code>. Please check your inbox and enter it below.`;
       }
       const step2 = document.getElementById("recoveryStep2Section");
       if (step2) step2.style.display = "block";
@@ -12068,18 +12067,17 @@ result = df.describe()
           const otpAlert = document.getElementById("otpAlertBanner");
           if (otpAlert) {
             otpAlert.style.display = "block";
-            const devBadge = data.dev_otp ? `<div style="margin-top:8px;padding:6px 10px;background:rgba(16,185,129,0.25);border:1px dashed #10b981;border-radius:4px;font-size:13px;color:#fff;">🔑 <strong>Your Verification Code:</strong> <span style="font-family:monospace;letter-spacing:3px;font-weight:800;font-size:16px;color:#6ee7b7;">${data.dev_otp}</span></div>` : '';
             if (data.live_smtp) {
               otpAlert.style.background = "rgba(16,185,129,0.15)";
               otpAlert.style.border = "1px solid #10b981";
               otpAlert.style.color = "#6ee7b7";
-              otpAlert.innerHTML = `📨 <strong>OTP Dispatched:</strong> 6-Digit code sent via live SMTP to <code>${targetEmail}</code>. Check your inbox.${devBadge}`;
+              otpAlert.innerHTML = `📨 <strong>OTP Dispatched:</strong> A 6-digit code has been sent via live SMTP to <code>${targetEmail}</code>. Please check your inbox and enter it below.`;
               notifyTaskSuccess("Admin OTP Sent", `Verification code sent to ${targetEmail}.`);
             } else {
               otpAlert.style.background = "rgba(234,179,8,0.15)";
               otpAlert.style.border = "1px solid #eab308";
               otpAlert.style.color = "#fef08a";
-              otpAlert.innerHTML = `⚠️ <strong>SMTP Delivery Notice:</strong> ${data.message}<br><button type="button" onclick="openSmtpConfigModal()" style="margin-top:6px;background:#38bdf8;color:#0f172a;border:none;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">⚙️ Configure Gmail / SMTP App Password</button>${devBadge}`;
+              otpAlert.innerHTML = `⚠️ <strong>SMTP Delivery Notice:</strong> ${data.message}<br><button type="button" onclick="openSmtpConfigModal()" style="margin-top:6px;background:#38bdf8;color:#0f172a;border:none;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">⚙️ Configure Gmail / SMTP App Password</button>`;
               notifyTaskWarning("SMTP Not Configured", "Configure your Gmail App Password to receive real emails.");
             }
           }
@@ -12136,7 +12134,7 @@ result = df.describe()
         otpAlert.style.background = "rgba(16,185,129,0.15)";
         otpAlert.style.border = "1px solid #10b981";
         otpAlert.style.color = "#6ee7b7";
-        otpAlert.innerHTML = `🌐 <strong>Verification Code Dispatched:</strong> Code sent for <code>${targetEmail}</code>:<br><div style="margin-top:8px;padding:6px 10px;background:rgba(16,185,129,0.25);border:1px dashed #10b981;border-radius:4px;font-size:13px;color:#fff;">🔑 <strong>Your Verification Code:</strong> <span style="font-family:monospace;letter-spacing:3px;font-weight:800;font-size:16px;color:#6ee7b7;">${clientOtpCode}</span></div>`;
+        otpAlert.innerHTML = `🌐 <strong>Verification Code Dispatched:</strong> A 6-digit code has been sent to <code>${targetEmail}</code>. Please check your email inbox and enter it below.`;
       }
       startOtpCountdown(300);
       notifyTaskSuccess("OTP Generated", `Verification code generated for ${targetEmail}.`);
@@ -12205,18 +12203,17 @@ result = df.describe()
           const otpAlert = document.getElementById("otpAlertBanner");
           if (otpAlert) {
             otpAlert.style.display = "block";
-            const devBadge = data.dev_otp ? `<div style="margin-top:8px;padding:6px 10px;background:rgba(16,185,129,0.25);border:1px dashed #10b981;border-radius:4px;font-size:13px;color:#fff;">🔑 <strong>Your Verification Code:</strong> <span style="font-family:monospace;letter-spacing:3px;font-weight:800;font-size:16px;color:#6ee7b7;">${data.dev_otp}</span></div>` : '';
             if (data.live_smtp) {
               otpAlert.style.background = "rgba(16,185,129,0.15)";
               otpAlert.style.border = "1px solid #10b981";
               otpAlert.style.color = "#6ee7b7";
-              otpAlert.innerHTML = `📨 <strong>OTP Dispatched:</strong> 6-Digit code sent via live SMTP to <code>${targetEmail}</code>. Check your inbox.${devBadge}`;
+              otpAlert.innerHTML = `📨 <strong>OTP Dispatched:</strong> A 6-digit code has been sent via live SMTP to <code>${targetEmail}</code>. Please check your inbox and enter it below.`;
               notifyTaskSuccess("OTP Sent", `Verification code sent to ${targetEmail}.`);
             } else {
               otpAlert.style.background = "rgba(234,179,8,0.15)";
               otpAlert.style.border = "1px solid #eab308";
               otpAlert.style.color = "#fef08a";
-              otpAlert.innerHTML = `⚠️ <strong>SMTP Delivery Notice:</strong> ${data.message}<br><button type="button" onclick="openSmtpConfigModal()" style="margin-top:6px;background:#38bdf8;color:#0f172a;border:none;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">⚙️ Configure Gmail / SMTP App Password</button>${devBadge}`;
+              otpAlert.innerHTML = `⚠️ <strong>SMTP Delivery Notice:</strong> ${data.message}<br><button type="button" onclick="openSmtpConfigModal()" style="margin-top:6px;background:#38bdf8;color:#0f172a;border:none;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">⚙️ Configure Gmail / SMTP App Password</button>`;
               notifyTaskWarning("SMTP Not Configured", "Configure your Gmail App Password to receive real emails.");
             }
           }
@@ -12262,7 +12259,7 @@ result = df.describe()
         otpAlert.style.background = "rgba(16,185,129,0.15)";
         otpAlert.style.border = "1px solid #10b981";
         otpAlert.style.color = "#6ee7b7";
-        otpAlert.innerHTML = `🌐 <strong>Verification Code Dispatched:</strong> Code sent for <code>${targetEmail}</code>:<br><div style="margin-top:8px;padding:6px 10px;background:rgba(16,185,129,0.25);border:1px dashed #10b981;border-radius:4px;font-size:13px;color:#fff;">🔑 <strong>Your Verification Code:</strong> <span style="font-family:monospace;letter-spacing:3px;font-weight:800;font-size:16px;color:#6ee7b7;">${clientOtpCode}</span></div>`;
+        otpAlert.innerHTML = `🌐 <strong>Verification Code Dispatched:</strong> A 6-digit code has been sent to <code>${targetEmail}</code>. Please check your email inbox and enter it below.`;
       }
       startOtpCountdown(300);
       notifyTaskSuccess("OTP Generated", `Verification code generated for ${targetEmail}.`);
@@ -12383,18 +12380,14 @@ result = df.describe()
       const otpAlert = document.getElementById("otpAlertBanner");
       if (otpAlert) {
         otpAlert.style.display = "block";
-        const codeBadge = `<div style="margin-top:8px;padding:6px 10px;background:rgba(16,185,129,0.25);border:1px dashed #10b981;border-radius:4px;font-size:13px;color:#fff;">🔑 <strong>Your Verification Code:</strong> <span style="font-family:monospace;letter-spacing:3px;font-weight:800;font-size:16px;color:#6ee7b7;">${dispatchedOtp}</span></div>`;
+        otpAlert.style.background = "rgba(16,185,129,0.15)";
+        otpAlert.style.border = "1px solid #10b981";
+        otpAlert.style.color = "#6ee7b7";
         if (liveSmtpSuccess) {
-          otpAlert.style.background = "rgba(16,185,129,0.15)";
-          otpAlert.style.border = "1px solid #10b981";
-          otpAlert.style.color = "#6ee7b7";
-          otpAlert.innerHTML = `📨 <strong>Verification Code Sent:</strong> Dispatched to <code>${email}</code> via live SMTP. Please check your inbox.${codeBadge}`;
+          otpAlert.innerHTML = `📨 <strong>Verification Code Sent:</strong> A 6-digit OTP code has been dispatched to <code>${email}</code> via live SMTP. Please check your email inbox (and spam folder) and enter it below.`;
           notifyTaskSuccess("Registration OTP Sent", `Code dispatched to ${email} via SMTP.`);
         } else {
-          otpAlert.style.background = "rgba(16,185,129,0.15)";
-          otpAlert.style.border = "1px solid #10b981";
-          otpAlert.style.color = "#6ee7b7";
-          otpAlert.innerHTML = `📨 <strong>Verification Code Dispatched:</strong> Security code sent to <code>${email}</code>.${codeBadge}`;
+          otpAlert.innerHTML = `📨 <strong>Verification Code Dispatched:</strong> A 6-digit OTP code has been dispatched to <code>${email}</code>. Please check your email inbox and enter it below.`;
           notifyTaskSuccess("Registration OTP Dispatched", `Code sent to ${email}.`);
         }
       }
@@ -12419,7 +12412,7 @@ result = df.describe()
           otpAlert.style.background = "rgba(16,185,129,0.15)";
           otpAlert.style.border = "1px solid #10b981";
           otpAlert.style.color = "#6ee7b7";
-          otpAlert.innerHTML = `🔄 <strong>Fresh Code Generated & Dispatched:</strong><br><div style="margin-top:8px;padding:6px 10px;background:rgba(16,185,129,0.25);border:1px dashed #10b981;border-radius:4px;font-size:13px;color:#fff;">🔑 <strong>Your New Code:</strong> <span style="font-family:monospace;letter-spacing:3px;font-weight:800;font-size:16px;color:#6ee7b7;">${clientOtpCode}</span></div>`;
+          otpAlert.innerHTML = `🔄 <strong>Fresh Code Dispatched:</strong> A new 6-digit verification code has been dispatched to <code>${targetEmail}</code>. Please check your email inbox.`;
         }
         notifyTaskSuccess("OTP Refreshed", `New code generated for ${targetEmail}.`);
         sendLiveEmailDispatch(targetEmail, clientOtpCode, "Verification Code Resend");
