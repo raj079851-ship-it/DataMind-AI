@@ -367,8 +367,7 @@ def forgot_password_send_otp(req: ForgotPasswordSendOtpRequest, request: Request
 
 
 @router.post("/forgot-password/reset")
-def forgot_password_reset(req: ForgotPasswordResetRequest,
-    ChangePasswordRequest, request: Request, db: Session = Depends(get_db)):
+def forgot_password_reset(req: ForgotPasswordResetRequest, request: Request, db: Session = Depends(get_db)):
     """
     Verifies recovery OTP and updates the user's password in PostgreSQL.
     """

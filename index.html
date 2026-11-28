@@ -11248,6 +11248,27 @@ result = df.describe()
       } catch (err) {}
     }
 
+    function formatApiError(detail, fallback = "An unexpected error occurred.") {
+      if (!detail) return fallback;
+      if (typeof detail === "string") return detail;
+      if (Array.isArray(detail)) {
+        return detail.map(item => {
+          if (!item) return "";
+          if (typeof item === "string") return item;
+          if (typeof item === "object") {
+            const loc = Array.isArray(item.loc) ? item.loc.join(" -> ") : "";
+            const msg = item.msg || item.message || JSON.stringify(item);
+            return loc ? `${loc}: ${msg}` : msg;
+          }
+          return String(item);
+        }).filter(Boolean).join("; ") || fallback;
+      }
+      if (typeof detail === "object") {
+        return detail.msg || detail.message || detail.detail || JSON.stringify(detail);
+      }
+      return String(detail);
+    }
+
     function openAuthModal(defaultMode = "user") {
       const modal = document.getElementById("authModal");
       if (modal) modal.style.display = "flex";
@@ -11568,12 +11589,12 @@ result = df.describe()
               alertBox.style.background = "rgba(239,68,68,0.15)";
               alertBox.style.border = "1px solid #ef4444";
               alertBox.style.color = "#fca5a5";
-              alertBox.textContent = data.detail || "Invalid email or password. Please check your credentials.";
+              alertBox.textContent = formatApiError(data.detail, "Invalid email or password. Please check your credentials.");
               alertBox.classList.remove("auth-shake");
               void alertBox.offsetWidth;
               alertBox.classList.add("auth-shake");
             }
-            logAuditEvent("AUTH_LOGIN_FAILED", uname, "Admin", "FAILED", data.detail || "Authentication rejected");
+            logAuditEvent("AUTH_LOGIN_FAILED", uname, "Admin", "FAILED", formatApiError(data.detail, "Authentication rejected"));
             return;
           }
 
@@ -11702,12 +11723,12 @@ result = df.describe()
               alertBox.style.background = "rgba(239,68,68,0.15)";
               alertBox.style.border = "1px solid #ef4444";
               alertBox.style.color = "#fca5a5";
-              alertBox.textContent = data.detail || "Invalid email or password. Please check your credentials.";
+              alertBox.textContent = formatApiError(data.detail, "Invalid email or password. Please check your credentials.");
               alertBox.classList.remove("auth-shake");
               void alertBox.offsetWidth;
               alertBox.classList.add("auth-shake");
             }
-            logAuditEvent("AUTH_LOGIN_FAILED", uname, "User", "FAILED", data.detail || "Authentication rejected");
+            logAuditEvent("AUTH_LOGIN_FAILED", uname, "User", "FAILED", formatApiError(data.detail, "Authentication rejected"));
             return;
           }
 
@@ -11835,7 +11856,7 @@ result = df.describe()
               banner.style.background = "rgba(239,68,68,0.15)";
               banner.style.border = "1px solid #ef4444";
               banner.style.color = "#fca5a5";
-              banner.textContent = data.detail || "Account not found. Please register first.";
+              banner.textContent = formatApiError(data.detail, "Account not found. Please register first.");
             }
             return;
           }
@@ -11961,7 +11982,7 @@ result = df.describe()
               banner.style.background = "rgba(239,68,68,0.15)";
               banner.style.border = "1px solid #ef4444";
               banner.style.color = "#fca5a5";
-              banner.textContent = data.detail || "Failed to reset password. Code may be invalid or expired.";
+              banner.textContent = formatApiError(data.detail, "Failed to reset password. Code may be invalid or expired.");
             }
             return;
           }
@@ -12087,7 +12108,7 @@ result = df.describe()
               alertBox.style.background = "rgba(239,68,68,0.15)";
               alertBox.style.border = "1px solid #ef4444";
               alertBox.style.color = "#fca5a5";
-              alertBox.textContent = data.detail || "Account not found in database. Please register first.";
+              alertBox.textContent = formatApiError(data.detail, "Account not found in database. Please register first.");
             }
             return;
           }
@@ -12223,7 +12244,7 @@ result = df.describe()
               alertBox.style.background = "rgba(239,68,68,0.15)";
               alertBox.style.border = "1px solid #ef4444";
               alertBox.style.color = "#fca5a5";
-              alertBox.textContent = data.detail || "Account not found in database. Please register first.";
+              alertBox.textContent = formatApiError(data.detail, "Account not found in database. Please register first.");
             }
             return;
           }
