@@ -990,15 +990,188 @@
     body.day-theme .badge-danger, body.light-theme .badge-danger { color: #991B1B !important; }
     body.day-theme .badge-info, body.light-theme .badge-info { color: #1D4ED8 !important; }
 
+    /* Collapsed Sidebar Column - Icon-Only Rail Mode */
     .app-wrapper.sidebar-hidden {
-      grid-template-columns: 1fr !important;
+      grid-template-columns: 74px minmax(0, 1fr) !important;
     }
     .app-wrapper.sidebar-hidden .sidebar {
-      display: none !important;
+      display: flex !important;
+      width: 74px !important;
+      min-width: 74px !important;
+      max-width: 74px !important;
+      padding: 10px 6px 24px 6px !important;
+      align-items: center !important;
+      overflow-x: hidden !important;
+      box-sizing: border-box !important;
     }
     .app-wrapper.sidebar-hidden .content-area {
-      max-width: 100% !important;
+      max-width: calc(100vw - 74px) !important;
       width: 100% !important;
+    }
+
+    /* Pinned & Ingestion Section in Collapsed Rail Mode */
+    .app-wrapper.sidebar-hidden .sidebar-section {
+      width: 100% !important;
+      align-items: center !important;
+      margin-top: 4px !important;
+    }
+    .app-wrapper.sidebar-hidden .sidebar-title {
+      display: none !important;
+    }
+    .app-wrapper.sidebar-hidden #sidebarHideBtn {
+      display: none !important;
+    }
+    .app-wrapper.sidebar-hidden #sidebarDropZone {
+      padding: 10px 4px !important;
+      width: 48px !important;
+      height: 44px !important;
+      border-width: 2px !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      animation: none !important;
+      box-sizing: border-box !important;
+      margin: 0 auto !important;
+    }
+    .app-wrapper.sidebar-hidden #dropZoneTitle,
+    .app-wrapper.sidebar-hidden #dropZoneSubtitle {
+      display: none !important;
+    }
+    .app-wrapper.sidebar-hidden #dropZoneIcon {
+      margin-bottom: 0 !important;
+    }
+    .app-wrapper.sidebar-hidden #dropZoneIcon svg {
+      width: 22px !important;
+      height: 22px !important;
+    }
+    .app-wrapper.sidebar-hidden .sidebar-section > button.btn-outline {
+      padding: 8px 0 !important;
+      width: 48px !important;
+      height: 38px !important;
+      justify-content: center !important;
+      margin: 4px auto 0 auto !important;
+      box-sizing: border-box !important;
+    }
+    .app-wrapper.sidebar-hidden .sidebar-section > button.btn-outline span {
+      display: none !important;
+    }
+
+    /* Navigation Category Dividers in Collapsed Rail Mode */
+    .app-wrapper.sidebar-hidden .nav-group-header {
+      font-size: 0 !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: 10px auto 8px auto !important;
+      width: 44px !important;
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.22) !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    .app-wrapper.sidebar-hidden .nav-group-header * {
+      display: none !important;
+    }
+
+    /* Nav Item Symbols / Icons in Collapsed Rail Mode */
+    .app-wrapper.sidebar-hidden .nav-list {
+      width: 100% !important;
+      align-items: center !important;
+      gap: 4px !important;
+    }
+    .app-wrapper.sidebar-hidden .nav-item {
+      width: 48px !important;
+      height: 44px !important;
+      min-width: 48px !important;
+      max-width: 48px !important;
+      padding: 0 !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      border-left: 3px solid transparent !important;
+      border-radius: 8px !important;
+      margin: 0 auto 3px auto !important;
+      position: relative !important;
+      box-sizing: border-box !important;
+    }
+    .app-wrapper.sidebar-hidden .nav-item-content {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      width: 100% !important;
+      gap: 0 !important;
+      margin: 0 !important;
+    }
+    .app-wrapper.sidebar-hidden .nav-item-content svg {
+      width: 20px !important;
+      height: 20px !important;
+      display: block !important;
+      margin: auto !important;
+      flex-shrink: 0 !important;
+    }
+    .app-wrapper.sidebar-hidden .nav-item-content span {
+      display: none !important;
+    }
+    .app-wrapper.sidebar-hidden .nav-item .badge {
+      display: none !important;
+    }
+    .app-wrapper.sidebar-hidden .nav-item.active {
+      background: rgba(212, 175, 55, 0.22) !important;
+      border-color: rgba(212, 175, 55, 0.65) !important;
+      border-left: 3.5px solid var(--champagne-gold) !important;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.35) !important;
+    }
+    .app-wrapper.sidebar-hidden .nav-item:hover {
+      background: rgba(212, 175, 55, 0.15) !important;
+      border-color: rgba(212, 175, 55, 0.5) !important;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.25) !important;
+    }
+
+    /* Dedicated Extension Button at the top of the collapsed sidebar */
+    .sidebar-extension-bar {
+      display: none;
+      width: 100%;
+      margin: 4px 0 10px 0;
+      justify-content: center;
+      align-items: center;
+    }
+    .app-wrapper.sidebar-hidden .sidebar-extension-bar {
+      display: flex !important;
+    }
+    .sidebar-extension-btn {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24) 0%, rgba(212, 175, 55, 0.10) 100%) !important;
+      border: 1.5px solid rgba(212, 175, 55, 0.75) !important;
+      color: #D4AF37 !important;
+      width: 58px !important;
+      height: 48px !important;
+      border-radius: 9px !important;
+      cursor: pointer !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 2px !important;
+      font-size: 0.54rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.03em !important;
+      text-transform: uppercase !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.28), 0 3px 8px rgba(0, 0, 0, 0.4) !important;
+      user-select: none !important;
+      padding: 3px 2px !important;
+      box-sizing: border-box !important;
+      line-height: 1.1 !important;
+    }
+    .sidebar-extension-btn:hover {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.45) 0%, rgba(212, 175, 55, 0.25) 100%) !important;
+      border-color: #F8FAFC !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.65), 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+      transform: scale(1.06) !important;
+    }
+    .sidebar-extension-btn svg {
+      width: 17px !important;
+      height: 17px !important;
+      display: block !important;
+      stroke: currentColor !important;
     }
 
     /* App Shell Layout - Fixed Space Sidebar Column Architecture */
@@ -4007,10 +4180,10 @@
 
     <!-- Right Controls -->
     <div class="header-right-controls">
-      <!-- Fullscreen Restore Sidebar Button (appears when sidebar is hidden) -->
-      <button id="headerSidebarRestoreBtn" class="btn btn-outline" onclick="toggleSidebarFullscreen()" style="display:none; padding:5px 10px; font-size:0.75rem; border-color:rgba(212,175,55,0.45); color:var(--champagne-gold); background:rgba(212,175,55,0.12); border-radius:8px; align-items:center; gap:6px; cursor:pointer; font-weight:700; white-space:nowrap;" title="Show Sidebar Column">
-        <span>⮞</span>
-        <span>Sidebar</span>
+      <!-- Extension Button (appears when sidebar column is hidden / collapsed) -->
+      <button id="headerSidebarRestoreBtn" class="btn btn-outline" onclick="toggleSidebarFullscreen()" style="display:none; padding:5px 12px; font-size:0.75rem; border-color:rgba(212,175,55,0.45); color:var(--champagne-gold); background:rgba(212,175,55,0.12); border-radius:8px; align-items:center; gap:6px; cursor:pointer; font-weight:700; white-space:nowrap;" title="Extension (Click to Extend Sidebar)">
+        <span style="font-size:0.95rem; font-weight:900;">»</span>
+        <span>Extension</span>
       </button>
 
       <!-- Hidden Dataset Tag so existing JS logic never throws -->
@@ -4470,6 +4643,16 @@
     <!-- LEFT SIDEBAR: Premium Collapsible Executive Navigation -->
     <aside class="sidebar" role="navigation" aria-label="Main Navigation">
 
+      <!-- EXTENSION BUTTON (Visible when sidebar column is hidden / collapsed to icons) -->
+      <div id="sidebarExtensionBar" class="sidebar-extension-bar">
+        <button id="sidebarExtensionBtn" class="sidebar-extension-btn" onclick="toggleSidebarFullscreen()" title="Extension - Click to Extend Sidebar" aria-label="Extension">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 17l5-5-5-5M6 17l5-5-5-5"/>
+          </svg>
+          <span class="ext-btn-label">Extension</span>
+        </button>
+      </div>
+
       <!-- SECTION 1: DATA INGESTION -->
       <div class="sidebar-section" id="sidebarDataIngestionSection" style="margin-top:10px;">
         <div class="sidebar-title" style="display:flex; justify-content:space-between; align-items:center;">
@@ -4514,7 +4697,7 @@
             <span class="category-title">🛠️ Data Engineering</span>
           </div>
 
-          <button class="nav-item active" id="navBtnOverview" onclick="switchModule('moduleOverview')">
+          <button class="nav-item active" id="navBtnOverview" title="Data Preview & Schema" onclick="switchModule('moduleOverview')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
               <span>Data Preview &amp; Schema</span>
@@ -4522,35 +4705,35 @@
             <span class="badge badge-info" id="navBadgeRows" style="display:none;">0 Rows</span>
           </button>
 
-          <button class="nav-item" id="navBtnCleaning" onclick="switchModule('moduleCleaning')">
+          <button class="nav-item" id="navBtnCleaning" title="1. Data Cleaning & Audit" onclick="switchModule('moduleCleaning')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
               <span>1. Data Cleaning &amp; Audit</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnDataQuality" onclick="switchModule('moduleDataQuality')">
+          <button class="nav-item" id="navBtnDataQuality" title="2. Data Quality Audit" onclick="switchModule('moduleDataQuality')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
               <span>2. Data Quality Audit</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnProcessing" onclick="switchModule('moduleProcessing')">
+          <button class="nav-item" id="navBtnProcessing" title="3. Data Processing & Transform" onclick="switchModule('moduleProcessing')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
               <span>3. Data Processing &amp; Transform</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnFE" onclick="switchModule('moduleFE')">
+          <button class="nav-item" id="navBtnFE" title="4. Feature Engineering" onclick="switchModule('moduleFE')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               <span>4. Feature Engineering</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnInsertCol" onclick="switchModule('moduleInsertCol')">
+          <button class="nav-item" id="navBtnInsertCol" title="5. Insert New Column" onclick="switchModule('moduleInsertCol')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
               <span>5. Insert New Column</span>
@@ -4563,49 +4746,49 @@
             <span class="category-title">📊 Analytics &amp; BI</span>
           </div>
 
-          <button class="nav-item" id="navBtnEDA" onclick="switchModule('moduleEDA')">
+          <button class="nav-item" id="navBtnEDA" title="6. Exploratory Analysis (EDA)" onclick="switchModule('moduleEDA')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
               <span>6. Exploratory Analysis (EDA)</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnDashboard" onclick="switchModule('moduleDashboard')">
+          <button class="nav-item" id="navBtnDashboard" title="7. Interactive BI Dashboard" onclick="switchModule('moduleDashboard')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
               <span>7. Interactive BI Dashboard</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnDashboardBuilder" onclick="switchModule('moduleDashboardBuilder')">
+          <button class="nav-item" id="navBtnDashboardBuilder" title="8. Dashboard Builder" onclick="switchModule('moduleDashboardBuilder')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 2 4 4-14 14H4v-4L18 2z"/><path d="m14.5 5.5 4 4"/></svg>
               <span>8. Dashboard Builder</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnVisualization" onclick="switchModule('moduleVisualization')">
+          <button class="nav-item" id="navBtnVisualization" title="10. AI Chart Recommender" onclick="switchModule('moduleVisualization')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
               <span>10. AI Chart Recommender</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnInsights" onclick="switchModule('moduleInsights')">
+          <button class="nav-item" id="navBtnInsights" title="11. Strategic Business Insights" onclick="switchModule('moduleInsights')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z"/></svg>
               <span>11. Strategic Business Insights</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnStats" onclick="switchModule('moduleStats')">
+          <button class="nav-item" id="navBtnStats" title="12. Statistical Analysis" onclick="switchModule('moduleStats')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2z"/><path d="M18 14v4"/><path d="M14 10v8"/><path d="M10 14v4"/><path d="M6 18v-2"/></svg>
               <span>12. Statistical Analysis</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnAB" onclick="switchModule('moduleABTesting')">
+          <button class="nav-item" id="navBtnAB" title="13. Experimentation & A/B Testing" onclick="switchModule('moduleABTesting')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
               <span>13. Experimentation &amp; A/B Testing</span>
@@ -4617,14 +4800,14 @@
             <span class="category-title">💻 Query &amp; Code Engines</span>
           </div>
 
-          <button class="nav-item" id="navBtnSql" onclick="switchModule('moduleSql')">
+          <button class="nav-item" id="navBtnSql" title="14. SQL & Database Studio" onclick="switchModule('moduleSql')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
               <span>14. SQL &amp; Database Studio</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnPython" onclick="switchModule('modulePython')">
+          <button class="nav-item" id="navBtnPython" title="15. Python Analytics Sandbox" onclick="switchModule('modulePython')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
               <span>15. Python Analytics Sandbox</span>
@@ -4636,49 +4819,49 @@
             <span class="category-title">🤖 AI &amp; Machine Learning</span>
           </div>
 
-          <button class="nav-item" id="navBtnML" onclick="switchModule('moduleML')">
+          <button class="nav-item" id="navBtnML" title="16. Machine Learning Models" onclick="switchModule('moduleML')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v1H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2v1a4 4 0 0 0 8 0v-1h2a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg>
               <span>16. Machine Learning Models</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnPredictive" onclick="switchModule('modulePredictive')">
+          <button class="nav-item" id="navBtnPredictive" title="17. Predictive Analytics" onclick="switchModule('modulePredictive')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="2"/></svg>
               <span>17. Predictive Analytics</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnForecasting" onclick="switchModule('moduleForecasting')">
+          <button class="nav-item" id="navBtnForecasting" title="18. Forecasting" onclick="switchModule('moduleForecasting')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               <span>18. Forecasting</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnEvaluation" onclick="switchModule('moduleEvaluation')">
+          <button class="nav-item" id="navBtnEvaluation" title="19. Model Evaluation" onclick="switchModule('moduleEvaluation')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               <span>19. Model Evaluation</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnRegistry" onclick="switchModule('moduleRegistry')">
+          <button class="nav-item" id="navBtnRegistry" title="20. Model Registry" onclick="switchModule('moduleRegistry')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
               <span>20. Model Registry</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnNLP" onclick="switchModule('moduleNLP')">
+          <button class="nav-item" id="navBtnNLP" title="21. NLP & Text Analytics" onclick="switchModule('moduleNLP')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/></svg>
               <span>21. NLP &amp; Text Analytics</span>
             </span>
           </button>
 
-          <button class="nav-item" id="navBtnAI" onclick="switchModule('moduleAI')">
+          <button class="nav-item" id="navBtnAI" title="22. AI Assistant" onclick="switchModule('moduleAI')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M19 17v4"/><path d="M17 19h4"/></svg>
               <span>22. AI Assistant</span>
@@ -4690,7 +4873,7 @@
             <span class="category-title">📑 Reporting &amp; Deliverables</span>
           </div>
 
-          <button class="nav-item" id="navBtnReport" onclick="switchModule('moduleReport')">
+          <button class="nav-item" id="navBtnReport" title="23. Executive Report Studio" onclick="switchModule('moduleReport')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
               <span>23. Executive Report Studio</span>
@@ -4702,7 +4885,7 @@
             <span class="category-title">⚙️ System &amp; Settings</span>
           </div>
 
-          <button class="nav-item" id="navBtnSettings" onclick="switchModule('moduleSettings')">
+          <button class="nav-item" id="navBtnSettings" title="24. Platform Settings" onclick="switchModule('moduleSettings')">
             <span class="nav-item-content">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
               <span>24. Platform Settings</span>
@@ -14488,7 +14671,7 @@ result = df.describe()
       try { initIntentPrefetching(); } catch (e) { console.warn("Intent prefetching init:", e); }
     }
 
-    // Toggle Sidebar Visibility for Fullscreen Workspace Mode
+    // Toggle Sidebar Visibility for Fullscreen Workspace Mode (Icon Rail & Extension)
     function toggleSidebarFullscreen() {
       const wrapper = document.querySelector(".app-wrapper");
       const headerBtn = document.getElementById("headerSidebarRestoreBtn");
@@ -14500,14 +14683,20 @@ result = df.describe()
         headerBtn.style.display = isHidden ? "inline-flex" : "none";
       }
 
+      const hideBtn = document.getElementById("sidebarHideBtn");
+      if (hideBtn) {
+        hideBtn.title = isHidden ? "Extension (Click to Extend Sidebar)" : "Hide Sidebar Column (Collapse to Icons)";
+        hideBtn.setAttribute("aria-label", isHidden ? "Extension" : "Hide Sidebar");
+      }
+
       setTimeout(() => {
         window.dispatchEvent(new Event("resize"));
       }, 60);
 
       if (typeof notifyTaskSuccess === "function") {
         notifyTaskSuccess(
-          isHidden ? "Fullscreen Workspace" : "Standard View",
-          isHidden ? "Sidebar column hidden for full screen workspace." : "Sidebar column restored to normal view."
+          isHidden ? "Icon Rail View" : "Full Sidebar View",
+          isHidden ? "Sidebar collapsed to icon mode. Click Extension to expand." : "Sidebar column extended to normal view."
         );
       }
     }
