@@ -52,7 +52,7 @@ def test_2_auth_and_session_lifecycle():
     # 1. Login as seeded SuperAdmin
     login_res = client.post("/api/auth/login", json={
         "email": "raj079851@gmail.com",
-        "password": "Admin@123"
+        "password": "821091"
     })
     assert login_res.status_code == 200, f"Admin login failed: {login_res.text}"
     admin_token_data = login_res.json()
