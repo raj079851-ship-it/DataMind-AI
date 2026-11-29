@@ -2144,6 +2144,259 @@
       color: #38bdf8 !important;
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.18) !important;
     }
+    /* =========================================================================
+       AUTH MODAL & LOGIN GATE - HIGH-CONTRAST DAY & NIGHT THEME FIDELITY
+       Protects all text, inputs, labels, and buttons from universal day theme
+       inversion, ensuring 100% crystal-clear visibility and contrast.
+       ========================================================================= */
+    body.day-theme .auth-modal-card,
+    body.light-theme .auth-modal-card,
+    [data-theme="light"] .auth-modal-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(8, 12, 24, 0.99) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.35) !important;
+      color: #F8FAFC !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.15), 0 25px 60px -10px rgba(0, 0, 0, 0.85), 0 0 30px rgba(56, 189, 248, 0.12) !important;
+    }
+
+    /* Modal Title & Brand Mind Original Gradient */
+    .auth-modal-title,
+    body.day-theme .auth-modal-title,
+    body.light-theme .auth-modal-title,
+    [data-theme="light"] .auth-modal-title {
+      color: #FFFFFF !important;
+    }
+
+    .auth-modal-card .brand-mind,
+    body.day-theme .auth-modal-card .brand-mind,
+    body.light-theme .auth-modal-card .brand-mind,
+    [data-theme="light"] .auth-modal-card .brand-mind {
+      background: linear-gradient(180deg, #FFFFFF 10%, #38BDF8 45%, #0284C7 75%, #0047AB 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
+      display: inline-block !important;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55)) !important;
+    }
+
+    /* Subtitles, labels, and helper texts */
+    body.day-theme .auth-modal-card div,
+    body.light-theme .auth-modal-card div,
+    [data-theme="light"] .auth-modal-card div {
+      color: inherit;
+    }
+
+    body.day-theme .auth-modal-card label,
+    body.light-theme .auth-modal-card label,
+    [data-theme="light"] .auth-modal-card label {
+      color: #94A3B8 !important;
+    }
+
+    body.day-theme .auth-modal-card span,
+    body.light-theme .auth-modal-card span,
+    [data-theme="light"] .auth-modal-card span {
+      color: inherit;
+    }
+
+    /* All text with white/light inline colors protected from day theme darkening */
+    body.day-theme .auth-modal-card [style*="color:#ffffff"],
+    body.day-theme .auth-modal-card [style*="color: #ffffff"],
+    body.day-theme .auth-modal-card [style*="color:white"],
+    body.day-theme .auth-modal-card [style*="color: white"],
+    body.day-theme .auth-modal-card [style*="color:#f8fafc"],
+    body.day-theme .auth-modal-card [style*="color: #f8fafc"],
+    body.day-theme .auth-modal-card [style*="color:#f1f5f9"],
+    body.day-theme .auth-modal-card [style*="color: #f1f5f9"],
+    body.day-theme .auth-modal-card [style*="color:#cbd5e1"],
+    body.day-theme .auth-modal-card [style*="color: #cbd5e1"],
+    body.light-theme .auth-modal-card [style*="color:#ffffff"],
+    body.light-theme .auth-modal-card [style*="color: #ffffff"],
+    body.light-theme .auth-modal-card [style*="color:white"],
+    body.light-theme .auth-modal-card [style*="color: white"],
+    body.light-theme .auth-modal-card [style*="color:#f8fafc"],
+    body.light-theme .auth-modal-card [style*="color: #f8fafc"],
+    body.light-theme .auth-modal-card [style*="color:#f1f5f9"],
+    body.light-theme .auth-modal-card [style*="color: #f1f5f9"],
+    body.light-theme .auth-modal-card [style*="color:#cbd5e1"],
+    body.light-theme .auth-modal-card [style*="color: #cbd5e1"],
+    [data-theme="light"] .auth-modal-card [style*="color:#ffffff"],
+    [data-theme="light"] .auth-modal-card [style*="color: #ffffff"],
+    [data-theme="light"] .auth-modal-card [style*="color:white"],
+    [data-theme="light"] .auth-modal-card [style*="color: white"],
+    [data-theme="light"] .auth-modal-card [style*="color:#f8fafc"],
+    [data-theme="light"] .auth-modal-card [style*="color: #f8fafc"],
+    [data-theme="light"] .auth-modal-card [style*="color:#cbd5e1"],
+    [data-theme="light"] .auth-modal-card [style*="color: #cbd5e1"] {
+      color: #F8FAFC !important;
+    }
+
+    body.day-theme .auth-modal-card [style*="color:#94a3b8"],
+    body.day-theme .auth-modal-card [style*="color: #94a3b8"],
+    body.light-theme .auth-modal-card [style*="color:#94a3b8"],
+    body.light-theme .auth-modal-card [style*="color: #94a3b8"],
+    [data-theme="light"] .auth-modal-card [style*="color:#94a3b8"],
+    [data-theme="light"] .auth-modal-card [style*="color: #94a3b8"] {
+      color: #94A3B8 !important;
+    }
+
+    /* Forgot Password & Links */
+    body.day-theme .auth-modal-card a,
+    body.light-theme .auth-modal-card a,
+    [data-theme="light"] .auth-modal-card a {
+      color: #CBD5E1 !important;
+      text-decoration: none !important;
+    }
+    body.day-theme .auth-modal-card a:hover,
+    body.light-theme .auth-modal-card a:hover,
+    [data-theme="light"] .auth-modal-card a:hover {
+      color: #38BDF8 !important;
+    }
+
+    /* Modal Close Button */
+    #authModalCloseBtn,
+    body.day-theme #authModalCloseBtn,
+    body.light-theme #authModalCloseBtn,
+    [data-theme="light"] #authModalCloseBtn {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      color: #CBD5E1 !important;
+      font-size: 1.05rem !important;
+      font-weight: 700 !important;
+    }
+    #authModalCloseBtn:hover,
+    body.day-theme #authModalCloseBtn:hover,
+    body.light-theme #authModalCloseBtn:hover,
+    [data-theme="light"] #authModalCloseBtn:hover {
+      background: rgba(239, 68, 68, 0.22) !important;
+      border-color: rgba(239, 68, 68, 0.55) !important;
+      color: #FCA5A5 !important;
+    }
+
+    /* Navigation Tab Rows */
+    body.day-theme .auth-modal-card #authPrimaryTabs,
+    body.light-theme .auth-modal-card #authPrimaryTabs,
+    [data-theme="light"] .auth-modal-card #authPrimaryTabs,
+    body.day-theme .auth-modal-card #authSectionUser > div:first-child,
+    body.light-theme .auth-modal-card #authSectionUser > div:first-child,
+    [data-theme="light"] .auth-modal-card #authSectionUser > div:first-child {
+      background: rgba(15, 23, 42, 0.65) !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    }
+
+    /* Tab Buttons */
+    body.day-theme .auth-modal-card button.auth-nav-btn.btn-primary,
+    body.light-theme .auth-modal-card button.auth-nav-btn.btn-primary,
+    [data-theme="light"] .auth-modal-card button.auth-nav-btn.btn-primary {
+      background: linear-gradient(135deg, #d4af37 0%, #b89628 100%) !important;
+      color: #07080b !important;
+      font-weight: 700 !important;
+      box-shadow: 0 3px 10px rgba(212, 175, 55, 0.3) !important;
+      border: 1px solid rgba(212, 175, 55, 0.6) !important;
+    }
+
+    body.day-theme .auth-modal-card button.auth-nav-btn.btn-outline,
+    body.light-theme .auth-modal-card button.auth-nav-btn.btn-outline,
+    [data-theme="light"] .auth-modal-card button.auth-nav-btn.btn-outline {
+      background: rgba(15, 23, 42, 0.55) !important;
+      color: #94A3B8 !important;
+      font-weight: 600 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: none !important;
+    }
+    body.day-theme .auth-modal-card button.auth-nav-btn.btn-outline:hover,
+    body.light-theme .auth-modal-card button.auth-nav-btn.btn-outline:hover,
+    [data-theme="light"] .auth-modal-card button.auth-nav-btn.btn-outline:hover {
+      color: #FFFFFF !important;
+      border-color: rgba(56, 189, 248, 0.35) !important;
+      background: rgba(30, 41, 59, 0.7) !important;
+    }
+
+    /* Input Fields */
+    body.day-theme .auth-modal-card input.auth-input-field,
+    body.day-theme .auth-modal-card select.auth-input-field,
+    body.day-theme .auth-modal-card input[type="text"],
+    body.day-theme .auth-modal-card input[type="password"],
+    body.day-theme .auth-modal-card input[type="email"],
+    body.light-theme .auth-modal-card input.auth-input-field,
+    body.light-theme .auth-modal-card select.auth-input-field,
+    body.light-theme .auth-modal-card input[type="text"],
+    body.light-theme .auth-modal-card input[type="password"],
+    body.light-theme .auth-modal-card input[type="email"],
+    [data-theme="light"] .auth-modal-card input.auth-input-field,
+    [data-theme="light"] .auth-modal-card select.auth-input-field,
+    [data-theme="light"] .auth-modal-card input[type="text"],
+    [data-theme="light"] .auth-modal-card input[type="password"],
+    [data-theme="light"] .auth-modal-card input[type="email"] {
+      background: rgba(10, 15, 29, 0.85) !important;
+      border: 1px solid rgba(56, 189, 248, 0.28) !important;
+      color: #F8FAFC !important;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    body.day-theme .auth-modal-card input::placeholder,
+    body.light-theme .auth-modal-card input::placeholder,
+    [data-theme="light"] .auth-modal-card input::placeholder {
+      color: #64748B !important;
+    }
+
+    body.day-theme .auth-modal-card input:focus,
+    body.day-theme .auth-modal-card select:focus,
+    body.light-theme .auth-modal-card input:focus,
+    body.light-theme .auth-modal-card select:focus,
+    [data-theme="light"] .auth-modal-card input:focus,
+    [data-theme="light"] .auth-modal-card select:focus {
+      background: rgba(13, 20, 38, 0.95) !important;
+      border-color: #38BDF8 !important;
+      box-shadow: 0 0 0 2.5px rgba(56, 189, 248, 0.25) !important;
+      color: #F8FAFC !important;
+      outline: none !important;
+    }
+
+    /* Submit & Secondary Buttons */
+    body.day-theme .auth-modal-card .auth-submit-gold,
+    body.light-theme .auth-modal-card .auth-submit-gold,
+    [data-theme="light"] .auth-modal-card .auth-submit-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #b89628 100%) !important;
+      color: #07080b !important;
+      border: 1px solid rgba(212, 175, 55, 0.6) !important;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35) !important;
+    }
+
+    body.day-theme .auth-modal-card .auth-secondary-btn,
+    body.light-theme .auth-modal-card .auth-secondary-btn,
+    [data-theme="light"] .auth-modal-card .auth-secondary-btn {
+      background: rgba(15, 23, 42, 0.75) !important;
+      border: 1px solid rgba(56, 189, 248, 0.32) !important;
+      color: #F8FAFC !important;
+    }
+    body.day-theme .auth-modal-card .auth-secondary-btn:hover,
+    body.light-theme .auth-modal-card .auth-secondary-btn:hover,
+    [data-theme="light"] .auth-modal-card .auth-secondary-btn:hover {
+      background: rgba(30, 41, 59, 0.88) !important;
+      border-color: rgba(56, 189, 248, 0.6) !important;
+      color: #38BDF8 !important;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22) !important;
+    }
+
+    /* OTP Code Input */
+    #otpInputCode,
+    body.day-theme #otpInputCode,
+    body.light-theme #otpInputCode,
+    [data-theme="light"] #otpInputCode {
+      background: rgba(10, 15, 29, 0.90) !important;
+      border: 1.5px solid rgba(212, 175, 55, 0.6) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Recovery OTP input */
+    #recoveryOtpInput,
+    body.day-theme #recoveryOtpInput,
+    body.light-theme #recoveryOtpInput,
+    [data-theme="light"] #recoveryOtpInput {
+      background: rgba(10, 15, 29, 0.90) !important;
+      border: 1.5px solid rgba(212, 175, 55, 0.6) !important;
+      color: #FFFFFF !important;
+    }
+
     .auth-alert-box {
       display: none;
       padding: 8px 12px;
@@ -4330,7 +4583,7 @@
             </svg>
           </div>
           <div>
-            <div style="font-weight:800; font-size:1.02rem; letter-spacing:-0.01em; color:#ffffff; line-height:1.2;">Data<span style="color:#d4af37;">Mind</span> AI Security Gate</div>
+            <div class="auth-modal-title" id="authModalTitle" style="font-weight:800; font-size:1.02rem; letter-spacing:-0.01em; color:#ffffff; line-height:1.2;">Data<span class="brand-mind">Mind</span> AI Security Gate</div>
             <div style="font-size:0.72rem; color:#94a3b8; font-weight:500; margin-top:1px;">Authentication &amp; Enterprise Access</div>
           </div>
         </div>
