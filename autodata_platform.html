@@ -1125,53 +1125,46 @@
       box-shadow: 0 0 10px rgba(212, 175, 55, 0.25) !important;
     }
 
-    /* Dedicated Extension Button at the top of the collapsed sidebar */
-    .sidebar-extension-bar {
+    /* Collapsed Sidebar Logo Button (Replaces Extension Button) */
+    .sidebar-logo-bar {
       display: none;
       width: 100%;
       margin: 4px 0 10px 0;
       justify-content: center;
       align-items: center;
     }
-    .app-wrapper.sidebar-hidden .sidebar-extension-bar {
+    .app-wrapper.sidebar-hidden .sidebar-logo-bar {
       display: flex !important;
     }
-    .sidebar-extension-btn {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24) 0%, rgba(212, 175, 55, 0.10) 100%) !important;
-      border: 1.5px solid rgba(212, 175, 55, 0.75) !important;
-      color: #D4AF37 !important;
-      width: 58px !important;
-      height: 48px !important;
-      border-radius: 9px !important;
+    .sidebar-logo-expand-btn {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
       cursor: pointer !important;
       display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 2px !important;
-      font-size: 0.54rem !important;
-      font-weight: 800 !important;
-      letter-spacing: 0.03em !important;
-      text-transform: uppercase !important;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.28), 0 3px 8px rgba(0, 0, 0, 0.4) !important;
-      user-select: none !important;
-      padding: 3px 2px !important;
-      box-sizing: border-box !important;
-      line-height: 1.1 !important;
+      border-radius: 12px !important;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      outline: none !important;
     }
-    .sidebar-extension-btn:hover {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.45) 0%, rgba(212, 175, 55, 0.25) 100%) !important;
-      border-color: #F8FAFC !important;
-      color: #FFFFFF !important;
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.65), 0 4px 12px rgba(0, 0, 0, 0.5) !important;
-      transform: scale(1.06) !important;
+    .sidebar-logo-expand-btn:hover {
+      transform: scale(1.08) !important;
     }
-    .sidebar-extension-btn svg {
-      width: 17px !important;
-      height: 17px !important;
+    .sidebar-collapsed-logo-img {
+      width: 46px !important;
+      height: 46px !important;
+      border-radius: 12px !important;
+      object-fit: cover !important;
+      border: 1.5px solid rgba(212, 175, 55, 0.75) !important;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.40), 0 0 10px rgba(37, 99, 235, 0.35) !important;
       display: block !important;
-      stroke: currentColor !important;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .sidebar-logo-expand-btn:hover .sidebar-collapsed-logo-img {
+      border-color: #F8FAFC !important;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.75), 0 0 14px rgba(56, 189, 248, 0.60) !important;
     }
 
     /* App Shell Layout - Fixed Space Sidebar Column Architecture */
@@ -4180,11 +4173,7 @@
 
     <!-- Right Controls -->
     <div class="header-right-controls">
-      <!-- Extension Button (appears when sidebar column is hidden / collapsed) -->
-      <button id="headerSidebarRestoreBtn" class="btn btn-outline" onclick="toggleSidebarFullscreen()" style="display:none; padding:5px 12px; font-size:0.75rem; border-color:rgba(212,175,55,0.45); color:var(--champagne-gold); background:rgba(212,175,55,0.12); border-radius:8px; align-items:center; gap:6px; cursor:pointer; font-weight:700; white-space:nowrap;" title="Extension (Click to Extend Sidebar)">
-        <span style="font-size:0.95rem; font-weight:900;">»</span>
-        <span>Extension</span>
-      </button>
+
 
       <!-- Hidden Dataset Tag so existing JS logic never throws -->
       <span id="activeDatasetTag" style="display:none;">Dataset: None</span>
@@ -4643,13 +4632,10 @@
     <!-- LEFT SIDEBAR: Premium Collapsible Executive Navigation -->
     <aside class="sidebar" role="navigation" aria-label="Main Navigation">
 
-      <!-- EXTENSION BUTTON (Visible when sidebar column is hidden / collapsed to icons) -->
-      <div id="sidebarExtensionBar" class="sidebar-extension-bar">
-        <button id="sidebarExtensionBtn" class="sidebar-extension-btn" onclick="toggleSidebarFullscreen()" title="Extension - Click to Extend Sidebar" aria-label="Extension">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M13 17l5-5-5-5M6 17l5-5-5-5"/>
-          </svg>
-          <span class="ext-btn-label">Extension</span>
+      <!-- LOGO BUTTON (Visible when sidebar column is hidden / collapsed to icons; click logo to expand) -->
+      <div id="sidebarLogoBar" class="sidebar-logo-bar">
+        <button id="sidebarLogoExpandBtn" class="sidebar-logo-expand-btn" onclick="toggleSidebarFullscreen()" title="DataMind AI - Click to Expand Sidebar" aria-label="Expand Sidebar">
+          <img src="assets/datamind_logo_thumb.jpg" onerror="this.onerror=null; this.src='assets/datamind_logo.jpg';" alt="DataMind AI Logo" class="sidebar-collapsed-logo-img" />
         </button>
       </div>
 
@@ -14671,22 +14657,17 @@ result = df.describe()
       try { initIntentPrefetching(); } catch (e) { console.warn("Intent prefetching init:", e); }
     }
 
-    // Toggle Sidebar Visibility for Fullscreen Workspace Mode (Icon Rail & Extension)
+    // Toggle Sidebar Visibility for Fullscreen Workspace Mode (Icon Rail & Logo)
     function toggleSidebarFullscreen() {
       const wrapper = document.querySelector(".app-wrapper");
-      const headerBtn = document.getElementById("headerSidebarRestoreBtn");
       if (!wrapper) return;
 
       const isHidden = wrapper.classList.toggle("sidebar-hidden");
 
-      if (headerBtn) {
-        headerBtn.style.display = isHidden ? "inline-flex" : "none";
-      }
-
       const hideBtn = document.getElementById("sidebarHideBtn");
       if (hideBtn) {
-        hideBtn.title = isHidden ? "Extension (Click to Extend Sidebar)" : "Hide Sidebar Column (Collapse to Icons)";
-        hideBtn.setAttribute("aria-label", isHidden ? "Extension" : "Hide Sidebar");
+        hideBtn.title = isHidden ? "Click Logo to Expand Sidebar" : "Hide Sidebar Column (Collapse to Icons)";
+        hideBtn.setAttribute("aria-label", isHidden ? "Expand Sidebar" : "Hide Sidebar");
       }
 
       setTimeout(() => {
@@ -14696,7 +14677,7 @@ result = df.describe()
       if (typeof notifyTaskSuccess === "function") {
         notifyTaskSuccess(
           isHidden ? "Icon Rail View" : "Full Sidebar View",
-          isHidden ? "Sidebar collapsed to icon mode. Click Extension to expand." : "Sidebar column extended to normal view."
+          isHidden ? "Sidebar collapsed to icon mode. Click logo to expand." : "Sidebar column extended to normal view."
         );
       }
     }
